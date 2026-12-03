@@ -758,6 +758,65 @@ function mostrarEtapas(carrera) {
                 </tbody>
             </table>
         `;
+    } else if (pestanaSeleccionada === "GENERAL") {
+        html = `
+            <h3>CLASIFICACIÓN GENERAL</h3>
+            <table class="tabla-resultados">
+                <thead>
+                    <tr>
+                        <th>POSICIÓN</th>
+                        <th>CORREDORA</th>
+                        <th>TIEMPO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3" class="pendiente">
+                            Clasificación general pendiente de publicar.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+     } else if (pestanaSeleccionada === "PUNTOS UCI") {
+        html = `
+            <h3>PUNTOS UCI</h3>
+            <table class="tabla-resultados">
+                <thead>
+                    <tr>
+                        <th>CORREDORA</th>
+                        <th>PUNTOS UCI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="2" class="pendiente">
+                            Puntos UCI pendientes de publicar.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+     } else if (pestanaSeleccionada === "EQUIPO") {
+        html = `
+            <h3>RESULTADOS DEL EQUIPO</h3>
+            <table class="tabla-resultados">
+                <thead>
+                    <tr>
+                        <th>POSICIÓN</th>
+                        <th>CORREDORA</th>
+                        <th>TIEMPO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3" class="pendiente">
+                            Resultados del equipo pendientes de publicar.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
     } else {
         html = '<p class="pendiente">Resultados pendientes de publicar.</p>';
     }
