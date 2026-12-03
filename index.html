@@ -721,20 +721,25 @@ function crearFilasClasificacion(carrera) {
     `).join("");
 }
 
-const carreras2027 = [
+ const carreras2027 = [
     {
         nombre: "Carrera de ejemplo",
         etapas: 3,
+
         participantes: [
             "Maier Olano",
             "Sandra Alonso",
             "Naia Amondarain"
         ],
+
         resultados: {
-            etapa: [],
+            etapa: {
+                1: [],
+                2: [],
+                3: []
+            },
             general: [],
-            puntos: [],
-            equipo: []
+            puntos: []
         }
     }
 ];
@@ -801,7 +806,15 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                  ${crearFilasClasificacion(carrera)}
+                 ${carrera.resultados.etapa[etapaSeleccionada]?.length
+    ? carrera.resultados.etapa[etapaSeleccionada].map(resultado => `
+        <tr>
+            <td>${resultado.posicion}</td>
+            <td>${resultado.corredora}</td>
+            <td>${resultado.tiempo}</td>
+        </tr>
+    `).join("")
+    : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
         `;
@@ -817,7 +830,15 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                  ${crearFilasClasificacion(general)}
+                  ${carrera.resultados.general.length
+    ? carrera.resultados.general.map(resultado => `
+        <tr>
+            <td>${resultado.posicion}</td>
+            <td>${resultado.corredora}</td>
+            <td>${resultado.tiempo}</td>
+        </tr>
+    `).join("")
+    : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
         `;
@@ -831,21 +852,20 @@ function mostrarEtapas(carrera) {
                         <th>PUNTOS UCI</th>
                     </tr>
                 </thead>
-               <tbody>
-    ${carrera.participantes && carrera.participantes.length > 0
-        ? carrera.participantes.map(corredora => `
+              <tbody>
+    ${carrera.resultados.puntos.length
+        ? carrera.resultados.puntos.map(resultado => `
+            <tr>
+                <td>${resultado.corredora}</td>
+                <td>${resultado.puntos}</td>
+            </tr>
+        `).join("")
+        : carrera.participantes.map(corredora => `
             <tr>
                 <td>${corredora}</td>
                 <td>—</td>
             </tr>
         `).join("")
-        : `
-            <tr>
-                <td colspan="2" class="pendiente">
-                    Participantes pendientes de confirmar.
-                </td>
-            </tr>
-        `
     }
 </tbody>
             </table>
