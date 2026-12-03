@@ -108,6 +108,40 @@ nav button.active {
     max-width: 1200px;
     margin: 35px auto;
     padding: 0 20px;
+}.inicio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.inicio-card {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 4px solid var(--pink);
+}
+
+.inicio-card h3 {
+    color: var(--black);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.inicio-numero {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--pink);
+    margin-bottom: 12px;
+}
+
+.inicio-proxima {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.inicio-card p {
+    color: #777;
+    font-size: 13px;
 }
 .section {
     display: none;
@@ -213,14 +247,32 @@ footer span {
 
 <main class="container">
 
-    <!-- INICIO -->
-    <section id="inicio" class="section active">
-        <h2 class="section-title">BIENVENIDOS</h2>
-        <div class="card">
-            <h3>LABORAL KUTXA UCI POINTS 2027</h3>
-            <p>Estadísticas, calendario, resultados y clasificación de puntos UCI del equipo.</p>
+  <!-- INICIO -->
+<section id="inicio" class="section active">
+    <h2 class="section-title">RESUMEN DE TEMPORADA</h2>
+
+    <div class="inicio-grid">
+
+        <div class="card inicio-card">
+            <h3>VICTORIAS DEL EQUIPO</h3>
+            <div class="inicio-numero">0</div>
+            <p>Temporada 2027</p>
         </div>
-    </section>
+
+        <div class="card inicio-card">
+            <h3>PUNTOS UCI</h3>
+            <div class="inicio-numero">0</div>
+            <p>Temporada 2027</p>
+        </div>
+
+        <div class="card inicio-card">
+            <h3>PRÓXIMA CARRERA</h3>
+            <div class="inicio-proxima">Pendiente de confirmar</div>
+            <p>Calendario 2027</p>
+        </div>
+
+    </div>
+</section>
 
     <!-- CORREDORAS -->
 <section id="corredoras" class="section">
