@@ -841,20 +841,28 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                     </tr>
                 </thead>
               <tbody>
-    ${carrera.resultados.puntos.length
-        ? carrera.resultados.puntos.map(resultado => `
-            <tr>
-                <td>${resultado.corredora}</td>
-                <td>${resultado.puntos}</td>
-            </tr>
-        `).join("")
-        : carrera.participantes.map(corredora => `
+   ${carrera.resultados.puntos.length > 0
+    ? carrera.resultados.puntos.map(resultado => `
+        <tr>
+            <td>${resultado.corredora}</td>
+            <td>${resultado.puntos}</td>
+        </tr>
+    `).join("")
+    : carrera.participantes && carrera.participantes.length > 0
+        ? carrera.participantes.map(corredora => `
             <tr>
                 <td>${corredora}</td>
                 <td>—</td>
             </tr>
         `).join("")
-    }
+        : `
+            <tr>
+                <td colspan="2" class="pendiente">
+                    Participantes pendientes de confirmar.
+                </td>
+            </tr>
+        `
+}
 </tbody>
             </table>
         `;
