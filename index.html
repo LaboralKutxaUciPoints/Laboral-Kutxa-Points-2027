@@ -724,14 +724,10 @@ function crearFilasClasificacion(carrera) {
         ],
 
         resultados: {
-            etapa: {
-                1: [],
-                2: [],
-                3: []
-            },
-            general: [],
-            puntos: []
-        }
+    etapa: {},
+    general: [],
+    puntos: []
+}
     }
 ];
 
@@ -797,7 +793,8 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                 ${carrera.resultados.etapa[etapaSeleccionada]?.length
+         ${carrera.resultados.etapa[etapaSeleccionada] &&
+carrera.resultados.etapa[etapaSeleccionada].length > 0
     ? carrera.resultados.etapa[etapaSeleccionada].map(resultado => `
         <tr>
             <td>${resultado.posicion}</td>
