@@ -646,13 +646,26 @@ footer span {
 </section>
 
     <!-- PUNTOS UCI -->
-    <section id="puntos" class="section">
-        <h2 class="section-title">PUNTOS UCI</h2>
-        <div class="card">
-            <h3>CLASIFICACIÓN UCI</h3>
-            <p>Próximamente: seguimiento de puntos UCI.</p>
-        </div>
-    </section>
+   <section id="puntos" class="section">
+    <h2 class="section-title">PUNTOS UCI</h2>
+
+    <div class="card">
+        <h3>CLASIFICACIÓN UCI · TEMPORADA 2027</h3>
+
+        <table class="tabla-resultados">
+            <thead>
+                <tr>
+                    <th>POSICIÓN</th>
+                    <th>CORREDORA</th>
+                    <th>PUNTOS UCI</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-clasificacion-uci">
+            </tbody>
+        </table>
+    </div>
+</section>
 
 </main>
 <script>
@@ -901,7 +914,43 @@ document.querySelectorAll(".tab-resultados").forEach(boton => {
         mostrarContenido();
     });
 });
+    const clasificacionTemporada = corredorasEquipo.map(corredora => ({
+    corredora: corredora,
+    puntos: 0
+}));
+    function actualizarClasificacionTemporada() {
+    clasificacionTemporada.forEach(c => c.puntos = 0);
 
+    carreras2027.forEach(carrera => {
+        if (carrera.resultados && Array.isArray(carrera.resultados.puntos)) {
+            carrera.resultados.puntos.forEach(resultado => {
+                const corredora = clasificacionTemporada.find(
+                    c => c.corredora === resultado.corredora
+                );
+
+                if (corredora) {
+                    corredora.puntos += Number(resultado.puntos) || 0;
+                }
+            });
+        }
+    });
+
+    const ordenada = ordenarClasificacionUCI(clasificacionTemporada);
+    const tbody = document.getElementById("tabla-clasificacion-uci");
+
+    if (tbody) {
+        tbody.innerHTML = ordenada.map((c, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${c.corredora}</td>
+                <td>${c.puntos}</td>
+            </tr>
+        `).join("");
+    }
+}
+function ordenarClasificacionUCI(clasificacion) {
+    return [...clasificacion].sort((a, b) => b.puntos - a.puntos);
+}
 cargarCarreras();
 </script>
 
