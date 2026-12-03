@@ -329,6 +329,27 @@ footer span {
 #contenido-resultados {
     min-height: 120px;
 }
+    .tabla-resultados {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-resultados th {
+    background: var(--black);
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.tabla-resultados td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-resultados tbody tr:nth-child(even) {
+    background: #fafafa;
+}
     @media (max-width: 800px) {
     .inicio-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -715,11 +736,33 @@ function mostrarEtapas(carrera) {
 
     const carrera = carreras2027[indice];
 
-    contenidoResultados.innerHTML =
-        '<p class="pendiente">' +
-        pestanaSeleccionada + ' · ' +
-        (pestanaSeleccionada === "ETAPA" ? "ETAPA " + etapaSeleccionada : carrera.nombre) +
-        '<br>Resultados pendientes de publicar.</p>';
+    let html = "";
+
+    if (pestanaSeleccionada === "ETAPA") {
+        html = `
+            <h3>ETAPA ${etapaSeleccionada}</h3>
+            <table class="tabla-resultados">
+                <thead>
+                    <tr>
+                        <th>POSICIÓN</th>
+                        <th>CORREDORA</th>
+                        <th>TIEMPO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3" class="pendiente">
+                            Resultados pendientes de publicar.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+    } else {
+        html = '<p class="pendiente">Resultados pendientes de publicar.</p>';
+    }
+
+    contenidoResultados.innerHTML = html;
 }
  
 selectorCarrera.addEventListener("change", function() {
