@@ -143,6 +143,28 @@ nav button.active {
     color: #777;
     font-size: 13px;
 }
+    .corredoras-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.corredoras-grid .card {
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 4px solid var(--pink);
+}
+
+.corredoras-grid .card img {
+    width: 40px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.corredoras-grid .card h3 {
+    font-size: 16px;
+    margin: 8px 0 0;
+}
 .section {
     display: none;
 }
@@ -231,13 +253,17 @@ footer span {
     .inicio-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
+.corredoras-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }}
 
 @media (max-width: 500px) {
     .inicio-grid {
         grid-template-columns: 1fr;
     }
-}
+.corredoras-grid {
+        grid-template-columns: 1fr;
+    }}
 </style>
 </head>
 
@@ -294,7 +320,7 @@ footer span {
 <section id="corredoras" class="section">
     <h2 class="section-title">NUESTRAS CORREDORAS</h2>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px;">
+    <div class="corredoras-grid">
 
         <div class="card">
             <img src="https://flagcdn.com/w40/es.png" alt="España" title="España">
