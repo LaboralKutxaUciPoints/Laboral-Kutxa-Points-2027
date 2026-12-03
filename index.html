@@ -803,11 +803,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td colspan="3" class="pendiente">
-                            Clasificación general pendiente de publicar.
-                        </td>
-                    </tr>
+                   ${crearFilasClasificacion()}
                 </tbody>
             </table>
         `;
@@ -842,11 +838,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td colspan="3" class="pendiente">
-                            Resultados del equipo pendientes de publicar.
-                        </td>
-                    </tr>
+                    ${crearFilasClasificacion()}
                 </tbody>
             </table>
         `;
