@@ -691,6 +691,27 @@ function showSection(sectionId, button) {
     "Catalina Soto",
     "Marjolein van 't Geloof"
 ];
+    function crearFilasClasificacion() {
+    return corredorasEquipo.map(corredora => `
+        <tr>
+            <td>—</td>
+            <td>${corredora}</td>
+            <td>—</td>
+        </tr>
+    `).join("");
+}
+
+function crearFilasClasificacion() {
+    return corredorasEquipo.map(corredora => `
+        <tr>
+            <td>—</td>
+            <td>${corredora}</td>
+            <td>—</td>
+        </tr>
+    `).join("");
+}
+
+const carreras2027 = [
 const carreras2027 = [
     {
         nombre: "Carrera de ejemplo",
@@ -766,11 +787,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td colspan="3" class="pendiente">
-                            Resultados pendientes de publicar.
-                        </td>
-                    </tr>
+                  ${crearFilasClasificacion()}
                 </tbody>
             </table>
         `;
