@@ -704,6 +704,23 @@ function mostrarEtapas(carrera) {
         botonesEtapas.appendChild(boton);
     }
 }
+    function mostrarContenido() {
+    const indice = selectorCarrera.value;
+
+    if (indice === "") {
+        contenidoResultados.innerHTML =
+            '<p class="pendiente">Selecciona una carrera para consultar sus resultados.</p>';
+        return;
+    }
+
+    const carrera = carreras2027[indice];
+
+    contenidoResultados.innerHTML =
+        '<p class="pendiente">' +
+        pestanaSeleccionada + ' · ' +
+        (pestanaSeleccionada === "ETAPA" ? "ETAPA " + etapaSeleccionada : carrera.nombre) +
+        '<br>Resultados pendientes de publicar.</p>';
+}
  
 selectorCarrera.addEventListener("change", function() {
     etapaSeleccionada = 1;
