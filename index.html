@@ -793,7 +793,7 @@ function mostrarEtapas(carrera) {
 carrera.resultados.etapa[etapaSeleccionada].length > 0
   ? [...carrera.resultados.etapa[etapaSeleccionada]]
     .sort((a, b) => a.posicion - b.posicion)
-    .map(resultado => ``
+    .map(resultado => `
         <tr>
             <td>${resultado.posicion}</td>
             <td>${resultado.corredora}</td>
@@ -816,8 +816,8 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                     </tr>
                 </thead>
                 <tbody>
-                  ${carrera.resultados.general.length
-    [...carrera.resultados.general]
+                ${carrera.resultados.general.length
+    ? [...carrera.resultados.general]
     .sort((a, b) => a.posicion - b.posicion)
     .map(resultado => `
         <tr>
@@ -841,8 +841,8 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                     </tr>
                 </thead>
               <tbody>
-   ${carrera.resultados.puntos.length > 0
-    [...carrera.resultados.puntos]
+  ${carrera.resultados.puntos.length > 0
+    ? [...carrera.resultados.puntos]
     .sort((a, b) => b.puntos - a.puntos)
     .map(resultado => `
         <tr>
