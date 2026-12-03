@@ -273,6 +273,62 @@ footer span {
     color: #777;
     padding: 20px !important;
 }
+    /* DISEÑO DE RESULTADOS */
+
+#selector-carrera {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#botones-etapas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#botones-etapas button {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#botones-etapas button.active {
+    background: var(--pink);
+    color: white;
+}
+
+#pestanas-resultados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tab-resultados {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab-resultados.active {
+    background: var(--pink);
+    color: white;
+}
+
+#contenido-resultados {
+    min-height: 120px;
+}
     @media (max-width: 800px) {
     .inicio-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -536,14 +592,38 @@ footer span {
     </div>
 </section>
 
-    <!-- RESULTADOS -->
-    <section id="resultados" class="section">
-        <h2 class="section-title">RESULTADOS</h2>
-        <div class="card">
-            <h3>RESULTADOS DE LAS CARRERAS</h3>
-            <p>Próximamente: clasificaciones y resultados.</p>
+   <!-- RESULTADOS -->
+<section id="resultados" class="section">
+    <h2 class="section-title">RESULTADOS</h2>
+
+    <div class="card">
+        <h3>SELECCIONAR CARRERA</h3>
+
+        <select id="selector-carrera">
+            <option value="">Selecciona una carrera</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h3>ETAPAS</h3>
+        <div id="botones-etapas"></div>
+    </div>
+
+    <div class="card">
+        <div id="pestanas-resultados">
+            <button class="tab-resultados active">ETAPA</button>
+            <button class="tab-resultados">GENERAL</button>
+            <button class="tab-resultados">PUNTOS UCI</button>
+            <button class="tab-resultados">EQUIPO</button>
         </div>
-    </section>
+
+        <div id="contenido-resultados">
+            <p class="pendiente">
+                Selecciona una carrera para consultar sus resultados.
+            </p>
+        </div>
+    </div>
+</section>
 
     <!-- PUNTOS UCI -->
     <section id="puntos" class="section">
@@ -572,6 +652,93 @@ function showSection(sectionId, button) {
         button.classList.add('active');
     }
 }
+    // SISTEMA DE RESULTADOS
+
+const carreras2027 = [];
+
+let etapaSeleccionada = 1;
+let pestanaSeleccionada = "ETAPA";
+
+const selectorCarrera = document.getElementById("selector-carrera");
+const botonesEtapas = document.getElementById("botones-etapas");
+const contenidoResultados = document.getElementById("contenido-resultados");
+
+function cargarCarreras() {
+    carreras2027.forEach((carrera, indice) => {
+        const opcion = document.createElement("option");
+        opcion.value = indice;
+        opcion.textContent = carrera.nombre;
+        selectorCarrera.appendChild(opcion);
+    });
+}
+
+function mostrarEtapas(carrera) {
+    botonesEtapas.innerHTML = "";
+
+    for (let i = 1; i <= carrera.etapas; i++) {
+        const boton = document.createElement("button");
+
+        boton.textContent = "ETAPA " + i;
+
+        if (i === etapaSeleccionada) {
+            boton.classList.add("active");
+        }
+
+        boton.onclick = function() {
+            etapaSeleccionada = i;
+            mostrarEtapas(carrera);
+            mostrarContenido();
+        };
+
+        botonesEtapas.appendChild(boton);
+    }
+}
+
+function mostrarContenido() {
+    const indice = selectorCarrera.value;
+
+    if (indice === "") {
+        contenidoResultados.innerHTML =
+            '<p class="pendiente">Selecciona una carrera para consultar sus resultados.</p>';
+        return;
+    }
+
+    const carrera = carreras2027[indice];
+
+    contenidoResultados.innerHTML =
+        '<p class="pendiente">' +
+        pestanaSeleccionada + ' · ' +
+        (pestanaSeleccionada === "ETAPA" ? "ETAPA " + etapaSeleccionada : carrera.nombre) +
+        '<br>Resultados pendientes de publicar.</p>';
+}
+
+selectorCarrera.addEventListener("change", function() {
+    etapaSeleccionada = 1;
+
+    const indice = this.value;
+
+    if (indice !== "") {
+        mostrarEtapas(carreras2027[indice]);
+    } else {
+        botonesEtapas.innerHTML = "";
+    }
+
+    mostrarContenido();
+});
+
+document.querySelectorAll(".tab-resultados").forEach(boton => {
+    boton.addEventListener("click", function() {
+        document.querySelectorAll(".tab-resultados").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        pestanaSeleccionada = this.textContent;
+        mostrarContenido();
+    });
+});
+
+cargarCarreras();
 </script>
 
 <footer>
