@@ -109,7 +109,13 @@ nav button.active {
     margin: 35px auto;
     padding: 0 20px;
 }
+.section {
+    display: none;
+}
 
+.section.active {
+    display: block;
+}
 .section-title {
     font-size: 25px;
     margin-bottom: 25px;
@@ -169,12 +175,52 @@ footer span {
 </section>
 
 <main class="container">
-    <h2 class="section-title">BIENVENIDOS</h2>
 
-    <div class="card">
-        <h3>LABORAL KUTXA UCI POINTS 2027</h3>
-        <p>Estadísticas, calendario, resultados y clasificación de puntos UCI del equipo.</p>
-    </div>
+    <!-- INICIO -->
+    <section id="inicio" class="section active">
+        <h2 class="section-title">BIENVENIDOS</h2>
+        <div class="card">
+            <h3>LABORAL KUTXA UCI POINTS 2027</h3>
+            <p>Estadísticas, calendario, resultados y clasificación de puntos UCI del equipo.</p>
+        </div>
+    </section>
+
+    <!-- CORREDORAS -->
+    <section id="corredoras" class="section">
+        <h2 class="section-title">NUESTRAS CORREDORAS</h2>
+        <div class="card">
+            <h3>PLANTILLA 2027</h3>
+            <p>Próximamente: información de las corredoras del equipo.</p>
+        </div>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="calendario" class="section">
+        <h2 class="section-title">CALENDARIO 2027</h2>
+        <div class="card">
+            <h3>TEMPORADA 2027</h3>
+            <p>Próximamente: calendario de competiciones.</p>
+        </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="section">
+        <h2 class="section-title">RESULTADOS</h2>
+        <div class="card">
+            <h3>RESULTADOS DE LAS CARRERAS</h3>
+            <p>Próximamente: clasificaciones y resultados.</p>
+        </div>
+    </section>
+
+    <!-- PUNTOS UCI -->
+    <section id="puntos" class="section">
+        <h2 class="section-title">PUNTOS UCI</h2>
+        <div class="card">
+            <h3>CLASIFICACIÓN UCI</h3>
+            <p>Próximamente: seguimiento de puntos UCI.</p>
+        </div>
+    </section>
+
 </main>
 <script>
 function showSection(sectionId, button) {
