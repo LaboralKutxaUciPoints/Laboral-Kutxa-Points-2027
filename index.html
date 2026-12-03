@@ -701,8 +701,19 @@ function showSection(sectionId, button) {
     `).join("");
 }
 
-function crearFilasClasificacion() {
-    return corredorasEquipo.map(corredora => `
+function crearFilasClasificacion(carrera) {
+
+    if (!carrera.participantes || carrera.participantes.length === 0) {
+        return `
+            <tr>
+                <td colspan="3" class="pendiente">
+                    Participantes pendientes de confirmar.
+                </td>
+            </tr>
+        `;
+    }
+
+    return carrera.participantes.map(corredora => `
         <tr>
             <td>—</td>
             <td>${corredora}</td>
@@ -712,10 +723,14 @@ function crearFilasClasificacion() {
 }
 
 const carreras2027 = [
-const carreras2027 = [
     {
         nombre: "Carrera de ejemplo",
         etapas: 3,
+        participantes: [
+            "Maier Olano",
+            "Sandra Alonso",
+            "Naia Amondarain"
+        ],
         resultados: {
             etapa: [],
             general: [],
@@ -787,7 +802,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                  ${crearFilasClasificacion()}
+                  ${crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
         `;
@@ -803,7 +818,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                   ${crearFilasClasificacion()}
+                  ${crearFilasClasificacion(general)}
                 </tbody>
             </table>
         `;
@@ -817,13 +832,23 @@ function mostrarEtapas(carrera) {
                         <th>PUNTOS UCI</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="2" class="pendiente">
-                            Puntos UCI pendientes de publicar.
-                        </td>
-                    </tr>
-                </tbody>
+               <tbody>
+    ${carrera.participantes && carrera.participantes.length > 0
+        ? carrera.participantes.map(corredora => `
+            <tr>
+                <td>${corredora}</td>
+                <td>—</td>
+            </tr>
+        `).join("")
+        : `
+            <tr>
+                <td colspan="2" class="pendiente">
+                    Participantes pendientes de confirmar.
+                </td>
+            </tr>
+        `
+    }
+</tbody>
             </table>
         `;
      } else if (pestanaSeleccionada === "EQUIPO") {
@@ -838,7 +863,7 @@ function mostrarEtapas(carrera) {
                     </tr>
                 </thead>
                 <tbody>
-                    ${crearFilasClasificacion()}
+                   ${crearFilasClasificacion(equipo)}
                 </tbody>
             </table>
         `;
