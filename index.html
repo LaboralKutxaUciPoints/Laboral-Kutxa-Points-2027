@@ -635,7 +635,6 @@ footer span {
             <button class="tab-resultados active">ETAPA</button>
             <button class="tab-resultados">GENERAL</button>
             <button class="tab-resultados">PUNTOS UCI</button>
-            <button class="tab-resultados">EQUIPO</button>
         </div>
 
         <div id="contenido-resultados">
@@ -851,22 +850,7 @@ function mostrarEtapas(carrera) {
 </tbody>
             </table>
         `;
-     } else if (pestanaSeleccionada === "EQUIPO") {
-        html = `
-            <h3>RESULTADOS DEL EQUIPO</h3>
-            <table class="tabla-resultados">
-                <thead>
-                    <tr>
-                        <th>POSICIÓN</th>
-                        <th>CORREDORA</th>
-                        <th>TIEMPO</th>
-                    </tr>
-                </thead>
-                <tbody>
-                   ${crearFilasClasificacion(equipo)}
-                </tbody>
-            </table>
-        `;
+    
     } else {
         html = '<p class="pendiente">Resultados pendientes de publicar.</p>';
     }
