@@ -714,14 +714,10 @@ function crearFilasClasificacion(carrera) {
 
  const carreras2027 = [
     {
-        nombre: "Carrera de ejemplo",
-        etapas: 3,
+       nombre: "Carrera pendiente de confirmar",
+        etapas: 0,
 
-        participantes: [
-            "Maier Olano",
-            "Sandra Alonso",
-            "Naia Amondarain"
-        ],
+        participantes: [],
 
         resultados: {
     etapa: {},
@@ -795,7 +791,9 @@ function mostrarEtapas(carrera) {
                 <tbody>
          ${carrera.resultados.etapa[etapaSeleccionada] &&
 carrera.resultados.etapa[etapaSeleccionada].length > 0
-    ? carrera.resultados.etapa[etapaSeleccionada].map(resultado => `
+  ? [...carrera.resultados.etapa[etapaSeleccionada]]
+    .sort((a, b) => a.posicion - b.posicion)
+    .map(resultado => ``
         <tr>
             <td>${resultado.posicion}</td>
             <td>${resultado.corredora}</td>
@@ -819,7 +817,9 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                 </thead>
                 <tbody>
                   ${carrera.resultados.general.length
-    ? carrera.resultados.general.map(resultado => `
+    [...carrera.resultados.general]
+    .sort((a, b) => a.posicion - b.posicion)
+    .map(resultado => `
         <tr>
             <td>${resultado.posicion}</td>
             <td>${resultado.corredora}</td>
@@ -842,7 +842,9 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                 </thead>
               <tbody>
    ${carrera.resultados.puntos.length > 0
-    ? carrera.resultados.puntos.map(resultado => `
+    [...carrera.resultados.puntos]
+    .sort((a, b) => b.puntos - a.puntos)
+    .map(resultado => `
         <tr>
             <td>${resultado.corredora}</td>
             <td>${resultado.puntos}</td>
