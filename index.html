@@ -298,6 +298,12 @@ footer span {
     font-weight: bold;
     cursor: pointer;
 }
+    #botones-etapas button:hover {
+    background: var(--pink);
+    color: white;
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
 
 #botones-etapas button.active {
     background: var(--pink);
@@ -325,7 +331,12 @@ footer span {
     background: var(--pink);
     color: white;
 }
-
+.tab-resultados:hover {
+    background: var(--pink);
+    color: white;
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
 #contenido-resultados {
     min-height: 120px;
     overflow-x: auto;
@@ -418,6 +429,22 @@ footer span {
 .info-carrera strong {
     display: inline-block;
     min-width: 115px;
+}
+    .info-carrera img {
+    width: 25px;
+    height: auto;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+@media (max-width: 500px) {
+    .info-carrera {
+        padding: 14px;
+    }
+
+    .info-carrera strong {
+        min-width: 105px;
+    }
 }
 </style>
 </head>
