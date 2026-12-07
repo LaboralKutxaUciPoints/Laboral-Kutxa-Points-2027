@@ -581,6 +581,14 @@ footer span {
 
     <!-- CORREDORAS -->
 <section id="corredoras" class="section">
+    <div class="buscador-corredoras">
+    <input
+        type="text"
+        id="buscar-corredora"
+        placeholder="Buscar corredora..."
+        oninput="filtrarCorredoras()"
+    >
+</div>
     <h2 class="section-title">NUESTRAS CORREDORAS</h2>
 
     <div class="corredoras-grid">
@@ -1038,6 +1046,17 @@ function mostrarEtapas(carrera) {
     mostrarCalendario();
     mostrarContenido();
     actualizarClasificacionTemporada();
+}
+    function filtrarCorredoras() {
+    const busqueda = document.getElementById("buscar-corredora").value.toLowerCase().trim();
+
+    const tarjetas = document.querySelectorAll(".corredoras-grid .card");
+
+    tarjetas.forEach(tarjeta => {
+        const nombre = tarjeta.textContent.toLowerCase();
+
+        tarjeta.style.display = nombre.includes(busqueda) ? "" : "none";
+    });
 }
     function mostrarContenido() {
     const indice = selectorCarrera.value;
