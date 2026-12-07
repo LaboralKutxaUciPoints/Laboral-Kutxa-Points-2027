@@ -153,6 +153,17 @@ nav button.active {
     text-align: center;
     padding: 25px 15px;
     border-bottom: 4px solid var(--pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.corredoras-grid .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
 }
 
 .corredoras-grid .card img {
@@ -163,7 +174,10 @@ nav button.active {
 
 .corredoras-grid .card h3 {
     font-size: 16px;
+    font-weight: 700;
     margin: 8px 0 0;
+    color: var(--black);
+    line-height: 1.4;
 }
 .section {
     display: none;
@@ -388,25 +402,21 @@ footer span {
     .inicio-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-.corredoras-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }}
-    @media (max-width: 800px) {
-    .inicio-grid {
+
+    .corredoras-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-.corredoras-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }}
+}
 
 @media (max-width: 500px) {
     .inicio-grid {
         grid-template-columns: 1fr;
     }
-.corredoras-grid {
-        grid-template-columns: 1fr;
-    }}
 
+    .corredoras-grid {
+        grid-template-columns: 1fr;
+    }
+}
 /* FICHA DE LA CARRERA */
 
 .info-carrera {
