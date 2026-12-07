@@ -680,9 +680,12 @@ function showSection(sectionId, button) {
 
     const selectedSection = document.getElementById(sectionId);
 
-    if (selectedSection) {
-        selectedSection.classList.add('active');
-        button.classList.add('active');
+   if (selectedSection) {
+    selectedSection.classList.add('active');
+    button.classList.add('active');
+
+    if (sectionId === "puntos") {
+        actualizarClasificacionTemporada();
     }
 }
     // SISTEMA DE RESULTADOS
