@@ -1293,13 +1293,24 @@ if (elementoTotal) {
     const tbody = document.getElementById("tabla-clasificacion-uci");
 
     if (tbody) {
-        tbody.innerHTML = ordenada.map((c, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td>${c.corredora}</td>
-                <td>${c.puntos}</td>
-            </tr>
-        `).join("");
+      let posicion = 0;
+let puntosAnteriores = null;
+
+tbody.innerHTML = ordenada.map((c, i) => {
+    if (c.puntos !== puntosAnteriores) {
+        posicion = i + 1;
+    }
+
+    puntosAnteriores = c.puntos;
+
+    return `
+        <tr>
+            <td>${posicion}</td>
+            <td>${c.corredora}</td>
+            <td>${c.puntos}</td>
+        </tr>
+    `;
+}).join("");
     }
 }
 function ordenarClasificacionUCI(clasificacion) {
