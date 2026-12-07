@@ -486,7 +486,7 @@ footer span {
 
         <div class="card inicio-card">
             <h3>PRÓXIMA CARRERA</h3>
-            <div class="inicio-proxima">Pendiente de confirmar</div>
+          <div class="inicio-proxima" id="proxima-carrera">Pendiente de confirmar</div>
             <p>Calendario 2027</p>
         </div>
         <div class="card inicio-card">
@@ -1065,6 +1065,16 @@ document.querySelectorAll(".tab-resultados").forEach(boton => {
     puntos: 0
 }));
     function actualizarClasificacionTemporada() {
+        // ACTUALIZAR PRÓXIMA CARRERA
+const elementoProximaCarrera = document.getElementById("proxima-carrera");
+
+if (elementoProximaCarrera) {
+    if (carreras2027.length > 0) {
+        elementoProximaCarrera.textContent = carreras2027[0].nombre;
+    } else {
+        elementoProximaCarrera.textContent = "Pendiente de confirmar";
+    }
+}
         // POSICIÓN DEL EQUIPO EN EL RANKING UCI
 const posicionRanking = document.getElementById("posicion-ranking-uci");
 
