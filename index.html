@@ -527,6 +527,24 @@ footer span {
     object-fit: cover;
     border-radius: 3px;
 }
+    .buscador-corredoras {
+    margin-bottom: 25px;
+}
+
+.buscador-corredoras input {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px 16px;
+    border: 2px solid var(--pink);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.buscador-corredoras input:focus {
+    box-shadow: 0 0 0 3px rgba(237, 22, 131, 0.15);
+}
 </style>
 </head>
 
@@ -595,7 +613,9 @@ footer span {
 
         <div class="card">
             <img src="https://flagcdn.com/w40/es.png" alt="España" title="España">
-            <h3>Maier Olano</h3>
+           <h3 onclick="abrirHistorial('Maier Olano')" style="cursor: pointer;" title="Ver historial de Maier Olano">
+    Maier Olano
+</h3>
         </div>
 
         <div class="card">
@@ -662,7 +682,16 @@ footer span {
             <img src="https://flagcdn.com/w40/nl.png" alt="Países Bajos" title="Países Bajos">
             <h3>Marjolein van 't Geloof</h3>
         </div>
+</div>
 
+<div id="historial-corredora" class="card" style="display: none;">
+    <button onclick="cerrarHistorial()">VOLVER A CORREDORAS</button>
+    <h2 id="nombre-historial"></h2>
+    <div id="contenido-historial"></div>
+</div>
+
+</div>
+</section>
     </div>
 </section>
 
@@ -1057,6 +1086,27 @@ function mostrarEtapas(carrera) {
 
         tarjeta.style.display = nombre.includes(busqueda) ? "" : "none";
     });
+}
+    function abrirHistorial(nombre) {
+    const tarjetas = document.querySelector(".corredoras-grid");
+    const historial = document.getElementById("historial-corredora");
+
+    tarjetas.style.display = "none";
+    document.querySelector(".buscador-corredoras").style.display = "none";
+
+    historial.style.display = "block";
+    document.getElementById("nombre-historial").textContent = nombre;
+
+    document.getElementById("contenido-historial").innerHTML = `
+        <p>Historial de carreras pendiente de actualizar.</p>
+    `;
+}
+
+function cerrarHistorial() {
+    document.querySelector(".corredoras-grid").style.display = "";
+    document.querySelector(".buscador-corredoras").style.display = "";
+
+    document.getElementById("historial-corredora").style.display = "none";
 }
     function mostrarContenido() {
     const indice = selectorCarrera.value;
