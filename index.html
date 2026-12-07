@@ -254,13 +254,18 @@ footer span {
 .panel-calendario th {
     background: var(--pink);
     color: white;
-    padding: 12px;
+    padding: 14px 12px;
     text-align: left;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .panel-calendario td {
-    padding: 12px;
+    padding: 14px 12px;
     border-bottom: 1px solid #eee;
+    font-size: 14px;
+    vertical-align: middle;
 }
     .panel-calendario td:first-child {
     white-space: nowrap;
@@ -307,10 +312,12 @@ footer span {
     background: var(--green);
     color: var(--black);
     border: none;
-    padding: 10px 16px;
-    border-radius: 5px;
+    padding: 11px 18px;
+    border-radius: 6px;
     font-weight: bold;
+    font-size: 13px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
     #botones-etapas button:hover {
     background: var(--pink);
@@ -335,21 +342,29 @@ footer span {
     background: var(--green);
     color: var(--black);
     border: none;
-    padding: 12px 18px;
-    border-radius: 5px;
+    padding: 12px 20px;
+    border-radius: 6px;
     font-weight: bold;
+    font-size: 13px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .tab-resultados.active {
     background: var(--pink);
     color: white;
 }
+
 .tab-resultados:hover {
     background: var(--pink);
     color: white;
     transform: translateY(-2px);
-    transition: 0.2s ease;
+}
+    .tabs-resultados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 #contenido-resultados {
     min-height: 120px;
