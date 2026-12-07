@@ -964,6 +964,26 @@ function mostrarEtapas(carrera) {
     }
 }
     function mostrarCalendario() {
+         // SINCRONIZAR CARRERAS CON EL CALENDARIO
+    Object.keys(calendario2027).forEach(mes => {
+        calendario2027[mes] = [];
+    });
+
+    carreras2027.forEach(carrera => {
+        const mes = (carrera.mes || "").toLowerCase();
+
+        if (calendario2027[mes]) {
+            calendario2027[mes].push({
+                fecha: carrera.fecha || (
+                    carrera.fechaInicio + " - " + carrera.fechaFin
+                ),
+                nombre: carrera.nombre,
+                pais: carrera.pais,
+                codigoPais: carrera.codigoPais,
+                categoria: carrera.categoria
+            });
+        }
+    });
     const meses = [
         "enero", "febrero", "marzo", "abril",
         "mayo", "junio", "julio", "agosto",
