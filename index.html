@@ -474,13 +474,13 @@ footer span {
 
         <div class="card inicio-card">
             <h3>VICTORIAS DEL EQUIPO</h3>
-            <div class="inicio-numero">0</div>
+           <div class="inicio-numero" id="total-victorias">0</div>
             <p>Temporada 2027</p>
         </div>
 
         <div class="card inicio-card">
             <h3>PUNTOS UCI</h3>
-            <div class="inicio-numero">0</div>
+         <div class="inicio-numero" id="total-puntos-uci">0</div>
             <p>Temporada 2027</p>
         </div>
 
@@ -1080,7 +1080,46 @@ document.querySelectorAll(".tab-resultados").forEach(boton => {
             });
         }
     });
+        // ACTUALIZAR VICTORIAS DEL EQUIPO
+let totalVictorias = 0;
 
+carreras2027.forEach(carrera => {
+    if (!carrera.resultados) return;
+
+    // Victorias de etapa
+    if (carrera.resultados.etapa) {
+        Object.values(carrera.resultados.etapa).forEach(etapa => {
+            if (Array.isArray(etapa)) {
+                totalVictorias += etapa.filter(
+                    resultado => Number(resultado.posicion) === 1
+                ).length;
+            }
+        });
+    }
+
+    // Victorias en la clasificación general
+    if (Array.isArray(carrera.resultados.general)) {
+        totalVictorias += carrera.resultados.general.filter(
+            resultado => Number(resultado.posicion) === 1
+        ).length;
+    }
+});
+
+const elementoVictorias = document.getElementById("total-victorias");
+
+if (elementoVictorias) {
+    elementoVictorias.textContent = totalVictorias;
+}
+// ACTUALIZAR TOTAL DE PUNTOS UCI EN INICIO
+const totalPuntos = clasificacionTemporada.reduce(
+    (total, corredora) => total + corredora.puntos, 0
+);
+
+const elementoTotal = document.getElementById("total-puntos-uci");
+
+if (elementoTotal) {
+    elementoTotal.textContent = totalPuntos;
+}
     const ordenada = ordenarClasificacionUCI(clasificacionTemporada);
     const tbody = document.getElementById("tabla-clasificacion-uci");
 
@@ -1098,6 +1137,7 @@ function ordenarClasificacionUCI(clasificacion) {
     return [...clasificacion].sort((a, b) => b.puntos - a.puntos);
 }
 cargarCarreras();
+actualizarClasificacionTemporada();
 </script>
 
 <footer>
