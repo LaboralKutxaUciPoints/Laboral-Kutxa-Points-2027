@@ -328,6 +328,11 @@ footer span {
 
 #contenido-resultados {
     min-height: 120px;
+    overflow-x: auto;
+}
+
+#contenido-resultados table {
+    min-width: 450px;
 }
     .tabla-resultados {
     width: 100%;
@@ -350,6 +355,31 @@ footer span {
 .tabla-resultados tbody tr:nth-child(even) {
     background: #fafafa;
 }
+    .tabla-resultados tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.tabla-resultados tbody tr:hover {
+    background: #fff0f7;
+}
+
+.tabla-resultados td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.tabla-resultados th {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 800px) {
+    .inicio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+.corredoras-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }}
     @media (max-width: 800px) {
     .inicio-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -761,7 +791,25 @@ function crearFilasClasificacion(carrera) {
     `).join("");
 }
 
-const carreras2027 = [];
+const carreras2027 = [
+    {
+        nombre: "Nombre de la carrera",
+        fechaInicio: "Pendiente",
+        fechaFin: "Pendiente",
+        pais: "Pendiente",
+        codigoPais: "",
+        categoria: "Pendiente",
+        etapas: 1,
+
+        participantes: [],
+
+        resultados: {
+            etapa: {},
+            general: [],
+            puntos: []
+        }
+    }
+];
 
 let carreraSeleccionada = 0;
 let etapaSeleccionada = 1;
