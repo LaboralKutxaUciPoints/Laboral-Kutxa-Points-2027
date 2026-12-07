@@ -730,29 +730,27 @@ function crearFilasClasificacion(carrera) {
     `).join("");
 }
 
- const carreras2027 = [
-    {
-       nombre: "Carrera pendiente de confirmar",
-        etapas: 0,
+const carreras2027 = [];
 
-        participantes: [],
-
-        resultados: {
-    etapa: {},
-    general: [],
-    puntos: []
-}
-    }
-];
-
+let carreraSeleccionada = 0;
 let etapaSeleccionada = 1;
 let pestanaSeleccionada = "ETAPA";
-
+    
 const selectorCarrera = document.getElementById("selector-carrera");
 const botonesEtapas = document.getElementById("botones-etapas");
 const contenidoResultados = document.getElementById("contenido-resultados");
 
 function cargarCarreras() {
+    selectorCarrera.innerHTML = "";
+
+    if (carreras2027.length === 0) {
+        const opcion = document.createElement("option");
+        opcion.value = "";
+        opcion.textContent = "Carreras pendientes de confirmar";
+        selectorCarrera.appendChild(opcion);
+        return;
+    }
+
     carreras2027.forEach((carrera, indice) => {
         const opcion = document.createElement("option");
         opcion.value = indice;
@@ -785,11 +783,11 @@ function mostrarEtapas(carrera) {
     function mostrarContenido() {
     const indice = selectorCarrera.value;
 
-    if (indice === "") {
-        contenidoResultados.innerHTML =
-            '<p class="pendiente">Selecciona una carrera para consultar sus resultados.</p>';
-        return;
-    }
+   if (indice === "" || !carreras2027[indice]) {
+    contenidoResultados.innerHTML =
+        '<p class="pendiente">Carreras pendientes de confirmar.</p>';
+    return;
+}
 
     const carrera = carreras2027[indice];
 
