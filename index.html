@@ -899,26 +899,22 @@ function crearFilasClasificacion(carrera) {
     `).join("");
 }
 
-const carreras2027 = [
-    {
-        nombre: "Nombre de la carrera",
-        fechaInicio: "Pendiente",
-        fechaFin: "Pendiente",
-        pais: "Pendiente",
-        codigoPais: "",
-        categoria: "Pendiente",
-        etapas: 1,
-
-        participantes: [],
-
-        resultados: {
-            etapa: {},
-            general: [],
-            puntos: []
-        }
-    }
-];
-
+const carreras2027 = [];
+    // CALENDARIO DE CARRERAS 2027
+const calendario2027 = {
+    enero: [],
+    febrero: [],
+    marzo: [],
+    abril: [],
+    mayo: [],
+    junio: [],
+    julio: [],
+    agosto: [],
+    septiembre: [],
+    octubre: [],
+    noviembre: [],
+    diciembre: []
+};
 let carreraSeleccionada = 0;
 let etapaSeleccionada = 1;
 let pestanaSeleccionada = "ETAPA";
@@ -966,6 +962,48 @@ function mostrarEtapas(carrera) {
 
         botonesEtapas.appendChild(boton);
     }
+}
+    function mostrarCalendario() {
+    const meses = [
+        "enero", "febrero", "marzo", "abril",
+        "mayo", "junio", "julio", "agosto",
+        "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    const tablas = document.querySelectorAll(".panel-calendario table tbody");
+
+    meses.forEach((mes, indice) => {
+        const tabla = tablas[indice];
+
+        if (!tabla) return;
+
+        if (calendario2027[mes].length === 0) {
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="4" class="pendiente">
+                        Carreras pendientes de confirmar.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tabla.innerHTML = calendario2027[mes].map(carrera => `
+            <tr>
+                <td>${carrera.fecha}</td>
+                <td>${carrera.nombre}</td>
+                <td>
+                    ${carrera.codigoPais
+                        ? `<img class="bandera-pais"
+                             src="https://flagcdn.com/w40/${carrera.codigoPais}.png"
+                             alt="${carrera.pais}">`
+                        : ""}
+                    ${carrera.pais}
+                </td>
+                <td>${carrera.categoria}</td>
+            </tr>
+        `).join("");
+    });
 }
     function mostrarContenido() {
     const indice = selectorCarrera.value;
@@ -1235,6 +1273,7 @@ function ordenarClasificacionUCI(clasificacion) {
 }
 cargarCarreras();
 actualizarClasificacionTemporada();
+    mostrarCalendario();
 </script>
 
 <footer>
