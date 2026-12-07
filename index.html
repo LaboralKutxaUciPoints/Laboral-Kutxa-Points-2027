@@ -1025,6 +1025,20 @@ function mostrarEtapas(carrera) {
         `).join("");
     });
 }
+    function registrarCarrera(carrera) {
+    carreras2027.push(carrera);
+
+    cargarCarreras();
+
+    selectorCarrera.value = carreras2027.length - 1;
+
+    etapaSeleccionada = 1;
+
+    mostrarEtapas(carrera);
+    mostrarCalendario();
+    mostrarContenido();
+    actualizarClasificacionTemporada();
+}
     function mostrarContenido() {
     const indice = selectorCarrera.value;
 
