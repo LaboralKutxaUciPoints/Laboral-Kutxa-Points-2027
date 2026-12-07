@@ -491,7 +491,7 @@ footer span {
         </div>
         <div class="card inicio-card">
     <h3>POSICIÓN EN EL RANKING UCI</h3>
-    <div class="inicio-numero">—</div>
+   <div class="inicio-numero" id="posicion-ranking-uci">—</div>
     <p>Ranking mundial por equipos</p>
 </div>
 
@@ -1065,6 +1065,12 @@ document.querySelectorAll(".tab-resultados").forEach(boton => {
     puntos: 0
 }));
     function actualizarClasificacionTemporada() {
+        // POSICIÓN DEL EQUIPO EN EL RANKING UCI
+const posicionRanking = document.getElementById("posicion-ranking-uci");
+
+if (posicionRanking) {
+    posicionRanking.textContent = "Pendiente";
+}
     clasificacionTemporada.forEach(c => c.puntos = 0);
 
     carreras2027.forEach(carrera => {
