@@ -1181,6 +1181,13 @@ function cerrarHistorial() {
 }
 
    const carrera = carreras2027[indice];
+        if (!carrera.resultados) {
+    carrera.resultados = {
+        etapa: {},
+        general: [],
+        puntos: []
+    };
+}
 
 // ACTUALIZAR FICHA DE LA CARRERA
 const ficha = document.getElementById("datos-ficha-carrera");
