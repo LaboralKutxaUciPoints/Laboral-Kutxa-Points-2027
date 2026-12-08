@@ -1240,7 +1240,7 @@ let html = "";
                     </tr>
                 </thead>
                 <tbody>
-         ${carrera.resultados.etapa[etapaSeleccionada] &&
+        carrera.resultados.etapa?.[etapaSeleccionada] &&
 carrera.resultados.etapa[etapaSeleccionada].length > 0
   ? [...carrera.resultados.etapa[etapaSeleccionada]]
     .sort((a, b) => a.posicion - b.posicion)
