@@ -1284,6 +1284,9 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
             </table>
         `;
      } else if (pestanaSeleccionada === "PUNTOS UCI") {
+
+        const resultadosPuntos = carrera.resultados.puntos || [];
+
         html = `
             <h3>PUNTOS UCI</h3>
             <table class="tabla-resultados">
@@ -1293,35 +1296,34 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                         <th>PUNTOS UCI</th>
                     </tr>
                 </thead>
-              <tbody>
-  ${carrera.resultados.puntos.length > 0
-    ? [...carrera.resultados.puntos]
-    .sort((a, b) => b.puntos - a.puntos)
-    .map(resultado => `
-        <tr>
-            <td>${resultado.corredora}</td>
-            <td>${resultado.puntos}</td>
-        </tr>
-    `).join("")
-    : carrera.participantes && carrera.participantes.length > 0
-        ? carrera.participantes.map(corredora => `
-            <tr>
-                <td>${corredora}</td>
-                <td>—</td>
-            </tr>
-        `).join("")
-        : `
-            <tr>
-                <td colspan="2" class="pendiente">
-                    Participantes pendientes de confirmar.
-                </td>
-            </tr>
-        `
-}
-</tbody>
+                <tbody>
+                    ${resultadosPuntos.length > 0
+                        ? [...resultadosPuntos]
+                            .sort((a, b) => b.puntos - a.puntos)
+                            .map(resultado => `
+                                <tr>
+                                    <td>${resultado.corredora}</td>
+                                    <td>${resultado.puntos}</td>
+                                </tr>
+                            `).join("")
+                        : carrera.participantes && carrera.participantes.length > 0
+                            ? carrera.participantes.map(corredora => `
+                                <tr>
+                                    <td>${corredora}</td>
+                                    <td>—</td>
+                                </tr>
+                            `).join("")
+                            : `
+                                <tr>
+                                    <td colspan="2" class="pendiente">
+                                        Participantes pendientes de confirmar.
+                                    </td>
+                                </tr>
+                            `
+                    }
+                </tbody>
             </table>
         `;
-    
     } else {
         html = '<p class="pendiente">Resultados pendientes de publicar.</p>';
     }
