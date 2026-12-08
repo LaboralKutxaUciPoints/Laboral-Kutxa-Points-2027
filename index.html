@@ -1255,7 +1255,9 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                 </tbody>
             </table>
         `;
-    } else if (pestanaSeleccionada === "GENERAL") {
+  } else if (pestanaSeleccionada === "GENERAL") {
+        const resultadosGenerales = carrera.resultados.general || [];
+
         html = `
             <h3>CLASIFICACIÓN GENERAL</h3>
             <table class="tabla-resultados">
@@ -1267,17 +1269,17 @@ carrera.resultados.etapa[etapaSeleccionada].length > 0
                     </tr>
                 </thead>
                 <tbody>
-                ${carrera.resultados.general.length
-    ? [...carrera.resultados.general]
-    .sort((a, b) => a.posicion - b.posicion)
-    .map(resultado => `
-        <tr>
-            <td>${resultado.posicion}</td>
-            <td>${resultado.corredora}</td>
-            <td>${resultado.tiempo}</td>
-        </tr>
-    `).join("")
-    : crearFilasClasificacion(carrera)}
+                ${resultadosGenerales.length > 0
+                    ? [...resultadosGenerales]
+                        .sort((a, b) => a.posicion - b.posicion)
+                        .map(resultado => `
+                            <tr>
+                                <td>${resultado.posicion}</td>
+                                <td>${resultado.corredora}</td>
+                                <td>${resultado.tiempo}</td>
+                            </tr>
+                        `).join("")
+                    : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
         `;
