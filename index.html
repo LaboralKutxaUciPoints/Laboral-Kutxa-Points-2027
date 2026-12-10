@@ -992,9 +992,11 @@ renderizarCorredorasDesdeSheets();
         console.error("Error al cargar las corredoras:", error);
     }
 }
-    cargarCorredorasDesdeSheets().then(() => {
+   cargarCorredorasDesdeSheets().then(() => {
     cargarCalendarioDesdeSheets().then(() => {
-        cargarParticipantesDesdeSheets();
+        cargarParticipantesDesdeSheets().then(() => {
+            cargarResultadosDesdeSheets();
+        });
     });
 });
     function renderizarCorredorasDesdeSheets() {
