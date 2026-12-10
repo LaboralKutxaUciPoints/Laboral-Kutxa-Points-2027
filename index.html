@@ -1576,7 +1576,11 @@ tbody.innerHTML = ordenada.map((c, i) => {
     `;
 }).join("");
     }
+          }
+    
+    mostrarGraficoPuntosUCI();
 }
+
 function ordenarClasificacionUCI(clasificacion) {
     return [...clasificacion].sort((a, b) => b.puntos - a.puntos);
 }
