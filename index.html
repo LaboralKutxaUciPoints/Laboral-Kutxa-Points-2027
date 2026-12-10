@@ -1778,28 +1778,12 @@ if (posicionRanking) {
             });
         }
     });
-        // ACTUALIZAR VICTORIAS DEL EQUIPO
+       // ACTUALIZAR VICTORIAS DEL EQUIPO
 let totalVictorias = 0;
 
 carreras2027.forEach(carrera => {
-    if (!carrera.resultados) return;
-
-    // Victorias de etapa
-    if (carrera.resultados.etapa) {
-        Object.values(carrera.resultados.etapa).forEach(etapa => {
-            if (Array.isArray(etapa)) {
-                totalVictorias += etapa.filter(
-                    resultado => Number(resultado.posicion) === 1
-                ).length;
-            }
-        });
-    }
-
-    // Victorias en la clasificación general
-    if (Array.isArray(carrera.resultados.general)) {
-        totalVictorias += carrera.resultados.general.filter(
-            resultado => Number(resultado.posicion) === 1
-        ).length;
+    if (Array.isArray(carrera.victorias)) {
+        totalVictorias += carrera.victorias.length;
     }
 });
 
