@@ -1088,7 +1088,43 @@ renderizarCorredorasDesdeSheets();
                 };
             });
 
-        console.log("Resultados cargados:", resultados);
+       carreras2027.forEach(carrera => {
+    const resultadosCarrera = resultados.filter(
+        resultado => resultado.idCarrera === carrera.id
+    );
+
+    carrera.resultados = {
+        etapa: {},
+        general: [],
+        puntos: carrera.resultados?.puntos || []
+    };
+
+    resultadosCarrera.forEach(resultado => {
+        if (resultado.etapa) {
+            if (!carrera.resultados.etapa[resultado.etapa]) {
+                carrera.resultados.etapa[resultado.etapa] = [];
+            }
+
+            if (resultado.posicionEtapa) {
+                carrera.resultados.etapa[resultado.etapa].push({
+                    posicion: Number(resultado.posicionEtapa),
+                    corredora: resultado.nombre,
+                    tiempo: resultado.tiempoEtapa || "—"
+                });
+            }
+        }
+
+        if (resultado.posicionGeneral) {
+            carrera.resultados.general.push({
+                posicion: Number(resultado.posicionGeneral),
+                corredora: resultado.nombre,
+                tiempo: resultado.tiempoGeneral || "—"
+            });
+        }
+    });
+});
+
+console.log("Resultados asociados a las carreras:", carreras2027);
 
     } catch (error) {
         console.error("Error al cargar resultados:", error);
