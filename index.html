@@ -991,7 +991,9 @@ renderizarCorredorasDesdeSheets();
     }
 }
     cargarCorredorasDesdeSheets();
-    cargarCalendarioDesdeSheets();
+   cargarCalendarioDesdeSheets().then(() => {
+    cargarParticipantesDesdeSheets();
+});
     function renderizarCorredorasDesdeSheets() {
     const grid = document.querySelector(".corredoras-grid");
 
