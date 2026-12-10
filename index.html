@@ -1417,97 +1417,79 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
         tarjeta.style.display = nombre.includes(busqueda) ? "" : "none";
     });
 }
-   function abrirHistorial(nombre) {
-const tarjetas = document.querySelector(".corredoras-grid");
-const historial = document.getElementById("historial-corredora");
+  ```javascript
+function abrirHistorial(nombre) {
+    const tarjetas = document.querySelector(".corredoras-grid");
+    const historial = document.getElementById("historial-corredora");
 
-tarjetas.style.display = "none";
-document.querySelector(".buscador-corredoras").style.display = "none";
+    tarjetas.style.display = "none";
+    document.querySelector(".buscador-corredoras").style.display = "none";
 
-historial.style.display = "block";
-document.getElementById("nombre-historial").textContent = nombre;
+    historial.style.display = "block";
+    document.getElementById("nombre-historial").textContent = nombre;
 
-let html = "";
+    let html = "";
 
-const carrerasCorredora = carreras2027.filter(carrera =>
-    (carrera.participantes && carrera.participantes.includes(nombre)) ||
-    (carrera.victorias && carrera.victorias.some(victoria => victoria.nombre === nombre))
-);
+    const carrerasCorredora = carreras2027.filter(carrera =>
+        carrera.participantes && carrera.participantes.includes(nombre)
+    );
 
-if (carrerasCorredora.length === 0) {
-    html = '<p class="pendiente">Historial de carreras pendiente de actualizar.</p>';
-} else {
-    carrerasCorredora.forEach(carrera => {
-        html += `<div class="info-carrera">
-            <h3>${carrera.nombre}</h3>
-            <p><strong>FECHAS:</strong> ${carrera.fechaInicio || "Pendiente"} - ${carrera.fechaFin || "Pendiente"}</p>`;
+    if (carrerasCorredora.length === 0) {
+        html = '<p class="pendiente">Historial de carreras pendiente de actualizar.</p>';
+    } else {
+        carrerasCorredora.forEach(carrera => {
 
-        html += `<h4>RESULTADOS POR ETAPA</h4>`;
+            html += `<div class="info-carrera">
+                <h3>${carrera.nombre}</h3>
 
-        let hayResultados = false;
+                <h4>RESULTADOS</h4>`;
 
-        if (carrera.resultados && carrera.resultados.etapa) {
-            Object.keys(carrera.resultados.etapa).forEach(etapa => {
-                const resultado = carrera.resultados.etapa[etapa].find(
-                    dato => dato.corredora === nombre
-                );
+            let hayResultados = false;
 
-                if (resultado) {
-                    hayResultados = true;
-                    html += `<p>Etapa ${etapa}: ${resultado.posicion} posición · ${resultado.tiempo}</p>`;
-                }
-            });
-        }
+            if (carrera.resultados && carrera.resultados.etapa) {
+                Object.keys(carrera.resultados.etapa).forEach(etapa => {
+                    const resultado = carrera.resultados.etapa[etapa].find(
+                        dato => dato.corredora === nombre
+                    );
 
-        if (!hayResultados) {
-            html += `<p>Resultados de etapa pendientes.</p>`;
-        }
+                    if (resultado) {
+                        hayResultados = true;
+                        html += `<p>Etapa ${etapa}: ${resultado.posicion} posición · ${resultado.tiempo}</p>`;
+                    }
+                });
+            }
 
-        const general = carrera.resultados?.general?.find(
-            dato => dato.corredora === nombre
-        );
+            if (!hayResultados) {
+                html += `<p>Pendiente de publicar.</p>`;
+            }
 
-        html += `<h4>CLASIFICACIÓN GENERAL</h4>`;
-        html += general
-            ? `<p>${general.posicion} posición · ${general.tiempo}</p>`
-            : `<p>Pendiente de publicar.</p>`;
+            html += `<h4>CLASIFICACIONES</h4>`;
 
-        const puntos = carrera.resultados?.puntos?.find(
-            dato => dato.corredora === nombre
-        );
+            const general = carrera.resultados?.general?.find(
+                dato => dato.corredora === nombre
+            );
 
-        html += `<h4>PUNTOS UCI</h4>`;
-html += puntos
-    ? `<p>${puntos.puntos} puntos</p>`
-    : `<p>Pendiente de publicar.</p>`;
+            html += general
+                ? `<p>General: ${general.posicion} posición · ${general.tiempo}</p>`
+                : `<p>Pendiente de publicar.</p>`;
 
-// VICTORIAS DE LA CORREDORA
-const victoriasCorredora = (carrera.victorias || []).filter(
-    victoria => victoria.nombre === nombre
-);
+            html += `<h4>PUNTOS UCI</h4>`;
 
-html += `<h4>VICTORIAS</h4>`;
+            const puntos = carrera.resultados?.puntos?.find(
+                dato => dato.corredora === nombre
+            );
 
-if (victoriasCorredora.length > 0) {
-    victoriasCorredora.forEach(victoria => {
-        html += `<p>
-            ${victoria.tipoVictoria || "Victoria"}
-            ${victoria.etapa ? " · Etapa " + victoria.etapa : ""}
-            ${victoria.fecha ? " · " + victoria.fecha : ""}
-        </p>`;
-    });
-} else {
-    html += `<p>Sin victorias registradas en esta carrera.</p>`;
+            html += puntos
+                ? `<p>${puntos.puntos} puntos</p>`
+                : `<p>Pendiente de publicar.</p>`;
+
+            html += `</div>`;
+        });
+    }
+
+    document.getElementById("contenido-historial").innerHTML = html;
 }
-
-html += `</div>`;
-    });
-}
-
-document.getElementById("contenido-historial").innerHTML = html;
-
-}
-
+```
 function cerrarHistorial() {
     document.querySelector(".corredoras-grid").style.display = "";
     document.querySelector(".buscador-corredoras").style.display = "";
