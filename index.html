@@ -1038,6 +1038,7 @@ function mostrarEtapas(carrera) {
         console.error("Error al cargar las corredoras:", error);
     }
 }
+    cargarCorredorasDesdeSheets();
     function mostrarCalendario() {
          // SINCRONIZAR CARRERAS CON EL CALENDARIO
     Object.keys(calendario2027).forEach(mes => {
