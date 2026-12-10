@@ -1367,7 +1367,8 @@ document.getElementById("nombre-historial").textContent = nombre;
 let html = "";
 
 const carrerasCorredora = carreras2027.filter(carrera =>
-    carrera.participantes && carrera.participantes.includes(nombre)
+    (carrera.participantes && carrera.participantes.includes(nombre)) ||
+    (carrera.victorias && carrera.victorias.some(victoria => victoria.nombre === nombre))
 );
 
 if (carrerasCorredora.length === 0) {
