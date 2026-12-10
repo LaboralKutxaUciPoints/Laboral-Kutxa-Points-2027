@@ -1022,6 +1022,37 @@ renderizarCorredorasDesdeSheets();
         grid.appendChild(tarjeta);
     });
 }
+    async function cargarParticipantesDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_PARTICIPANTES);
+        const texto = await respuesta.text();
+
+        const filas = texto.trim().split(/\r?\n/).slice(1);
+
+        const participantes = filas
+            .filter(fila => fila.trim() !== "")
+            .map(fila => {
+                const columnas = fila.split(",");
+
+                return {
+                    idCarrera: columnas[0]?.trim(),
+                    idCorredora: columnas[1]?.trim(),
+                    nombre: columnas[2]?.trim()
+                };
+            });
+
+        carreras2027.forEach(carrera => {
+            carrera.participantes = participantes
+                .filter(persona => persona.idCarrera === carrera.id)
+                .map(persona => persona.nombre);
+        });
+
+        actualizarClasificacionTemporada();
+
+    } catch (error) {
+        console.error("Error al cargar participantes:", error);
+    }
+}
     async function cargarCalendarioDesdeSheets() {
     try {
         const respuesta = await fetch(URL_CALENDARIO);
