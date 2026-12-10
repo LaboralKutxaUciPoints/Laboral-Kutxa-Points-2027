@@ -1022,6 +1022,7 @@ function mostrarEtapas(carrera) {
         botonesEtapas.appendChild(boton);
     }
 }
+    let corredoras2027 = [];
     async function cargarCorredorasDesdeSheets() {
     try {
         const respuesta = await fetch(URL_CORREDORAS);
@@ -1034,7 +1035,7 @@ function mostrarEtapas(carrera) {
 
       const filas = texto.trim().split(/\r?\n/);
 
-const corredoras = filas.slice(1).map(fila => {
+corredoras2027 = filas.slice(1).map(fila => {
     const columnas = fila.split(",");
 
     return {
