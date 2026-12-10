@@ -1037,7 +1037,9 @@ renderizarCorredorasDesdeSheets();
         console.error("Error al cargar las corredoras:", error);
     }
 }
-   cargarCorredorasDesdeSheets().then(() => {
+   cargarUltimaHoraDesdeSheets();
+
+cargarCorredorasDesdeSheets().then(() => {
     cargarCalendarioDesdeSheets().then(() => {
         cargarParticipantesDesdeSheets().then(() => {
             cargarResultadosDesdeSheets().then(() => {
