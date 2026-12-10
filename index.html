@@ -561,6 +561,40 @@ footer span {
     display: block;
     max-width: 100%;
 }
+    /* ÚLTIMA HORA */
+
+.ultima-hora {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--black);
+    color: var(--white);
+    padding: 15px 25px;
+    border-bottom: 3px solid var(--pink);
+    font-size: 14px;
+}
+
+.ultima-hora span {
+    background: var(--pink);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#titular-ultima-hora {
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+    .ultima-hora {
+        padding: 12px;
+        gap: 8px;
+        font-size: 12px;
+    }
+}
 </style>
 </head>
 
