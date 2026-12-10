@@ -997,7 +997,9 @@ renderizarCorredorasDesdeSheets();
    cargarCorredorasDesdeSheets().then(() => {
     cargarCalendarioDesdeSheets().then(() => {
         cargarParticipantesDesdeSheets().then(() => {
-            cargarResultadosDesdeSheets();
+            cargarResultadosDesdeSheets().then(() => {
+                cargarPuntosUCIDesdeSheets();
+            });
         });
     });
 });
