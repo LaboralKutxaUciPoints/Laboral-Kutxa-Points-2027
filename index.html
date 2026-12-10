@@ -1211,7 +1211,13 @@ console.log("Puntos UCI asociados a las carreras:", carreras2027);
                     fecha: columnas[6]?.trim()
                 };
             });
+carreras2027.forEach(carrera => {
+    carrera.victorias = victorias.filter(
+        victoria => victoria.idCarrera === carrera.id
+    );
+});
 
+console.log("Victorias asociadas a las carreras:", carreras2027);
         console.log("Victorias cargadas:", victorias);
 
     } catch (error) {
