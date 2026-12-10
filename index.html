@@ -1266,6 +1266,26 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
         console.error("Error al cargar victorias:", error);
     }
 }
+    async function cargarUltimaHoraDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_ULTIMA_HORA);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo cargar la noticia");
+        }
+
+        const texto = await respuesta.text();
+        const filas = texto.trim().split(/\r?\n/);
+        const titular = filas[1]?.trim();
+
+        if (titular) {
+            document.getElementById("titular-ultima-hora").textContent = titular;
+        }
+
+    } catch (error) {
+        console.error("Error al cargar última hora:", error);
+    }
+}
     async function cargarCalendarioDesdeSheets() {
     try {
         const respuesta = await fetch(URL_CALENDARIO);
