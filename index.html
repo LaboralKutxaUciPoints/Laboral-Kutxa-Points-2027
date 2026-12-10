@@ -990,9 +990,10 @@ renderizarCorredorasDesdeSheets();
         console.error("Error al cargar las corredoras:", error);
     }
 }
-    cargarCorredorasDesdeSheets();
-   cargarCalendarioDesdeSheets().then(() => {
-    cargarParticipantesDesdeSheets();
+    cargarCorredorasDesdeSheets().then(() => {
+    cargarCalendarioDesdeSheets().then(() => {
+        cargarParticipantesDesdeSheets();
+    });
 });
     function renderizarCorredorasDesdeSheets() {
     const grid = document.querySelector(".corredoras-grid");
