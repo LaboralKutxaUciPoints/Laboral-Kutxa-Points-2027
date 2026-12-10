@@ -1058,6 +1058,40 @@ renderizarCorredorasDesdeSheets();
         console.error("Error al cargar participantes:", error);
     }
 }
+    async function cargarResultadosDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_RESULTADOS);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar los resultados");
+        }
+
+        const texto = await respuesta.text();
+        const filas = texto.trim().split(/\r?\n/).slice(1);
+
+        const resultados = filas
+            .filter(fila => fila.trim() !== "")
+            .map(fila => {
+                const columnas = fila.split(",");
+
+                return {
+                    idCarrera: columnas[0]?.trim(),
+                    etapa: columnas[1]?.trim(),
+                    idCorredora: columnas[2]?.trim(),
+                    nombre: columnas[3]?.trim(),
+                    posicionEtapa: columnas[4]?.trim(),
+                    tiempoEtapa: columnas[5]?.trim(),
+                    posicionGeneral: columnas[6]?.trim(),
+                    tiempoGeneral: columnas[7]?.trim()
+                };
+            });
+
+        console.log("Resultados cargados:", resultados);
+
+    } catch (error) {
+        console.error("Error al cargar resultados:", error);
+    }
+}
     async function cargarCalendarioDesdeSheets() {
     try {
         const respuesta = await fetch(URL_CALENDARIO);
