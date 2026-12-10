@@ -1183,6 +1183,39 @@ console.log("Puntos UCI asociados a las carreras:", carreras2027);
         console.error("Error al cargar puntos UCI:", error);
     }
 }
+    async function cargarVictoriasDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_VICTORIAS);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar las victorias");
+        }
+
+        const texto = await respuesta.text();
+        const filas = texto.trim().split(/\r?\n/).slice(1);
+
+        const victorias = filas
+            .filter(fila => fila.trim() !== "")
+            .map(fila => {
+                const columnas = fila.split(",");
+
+                return {
+                    idCarrera: columnas[0]?.trim(),
+                    nombreCarrera: columnas[1]?.trim(),
+                    idCorredora: columnas[2]?.trim(),
+                    nombre: columnas[3]?.trim(),
+                    tipoVictoria: columnas[4]?.trim(),
+                    etapa: columnas[5]?.trim(),
+                    fecha: columnas[6]?.trim()
+                };
+            });
+
+        console.log("Victorias cargadas:", victorias);
+
+    } catch (error) {
+        console.error("Error al cargar victorias:", error);
+    }
+}
     async function cargarCalendarioDesdeSheets() {
     try {
         const respuesta = await fetch(URL_CALENDARIO);
