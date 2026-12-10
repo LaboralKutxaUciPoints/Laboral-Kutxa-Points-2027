@@ -1032,7 +1032,21 @@ function mostrarEtapas(carrera) {
 
         const texto = await respuesta.text();
 
-        console.log("Datos de corredoras recibidos:", texto);
+      const filas = texto.trim().split(/\r?\n/);
+
+const corredoras = filas.slice(1).map(fila => {
+    const columnas = fila.split(",");
+
+    return {
+        id: columnas[0],
+        nombre: columnas[1],
+        pais: columnas[2],
+        codigoPais: columnas[3],
+        equipo: columnas[4]
+    };
+}).filter(corredora => corredora.id);
+
+console.log("Corredoras cargadas:", corredoras);
 
     } catch (error) {
         console.error("Error al cargar las corredoras:", error);
