@@ -1179,6 +1179,119 @@ function cerrarHistorial() {
 
     document.getElementById("historial-corredora").style.display = "none";
 }
+    function mostrarGraficoPuntosUCI() {
+    const contenedor = document.getElementById("grafico-puntos-uci");
+
+    if (!contenedor) return;
+
+    let puntosAcumulados = 0;
+    const datos = [];
+
+    carreras2027.forEach(carrera => {
+        const puntosCarrera = carrera.resultados?.puntos || [];
+
+        const totalCarrera = puntosCarrera.reduce(
+            (total, resultado) => total + (Number(resultado.puntos) || 0),
+            0
+        );
+
+        if (totalCarrera > 0) {
+            puntosAcumulados += totalCarrera;
+
+            datos.push({
+                nombre: carrera.nombre,
+                puntos: puntosAcumulados
+            });
+        }
+    });
+
+    if (datos.length === 0) {
+        contenedor.innerHTML = `
+            <p class="pendiente">
+                El gráfico estará disponible cuando se registren los primeros puntos UCI.
+            </p>
+        `;
+        return;
+    }
+
+    contenedor.innerHTML = '<canvas id="canvas-puntos-uci"></canvas>';
+
+    const canvas = document.getElementById("canvas-puntos-uci");
+    const ctx = canvas.getContext("2d");
+
+    const ancho = contenedor.clientWidth;
+    const alto = 320;
+    const margen = { arriba: 20, abajo: 90, izquierda: 55, derecha: 20 };
+
+    canvas.width = ancho * window.devicePixelRatio;
+    canvas.height = alto * window.devicePixelRatio;
+    canvas.style.width = ancho + "px";
+    canvas.style.height = alto + "px";
+
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+    const anchoGrafico = ancho - margen.izquierda - margen.derecha;
+    const altoGrafico = alto - margen.arriba - margen.abajo;
+    const maximo = Math.max(...datos.map(d => d.puntos)) * 1.15;
+
+    ctx.font = "12px Arial";
+    ctx.strokeStyle = "#dddddd";
+    ctx.fillStyle = "#151515";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = margen.arriba + altoGrafico - (altoGrafico * i / 4);
+
+        ctx.beginPath();
+        ctx.moveTo(margen.izquierda, y);
+        ctx.lineTo(ancho - margen.derecha, y);
+        ctx.stroke();
+
+        ctx.textAlign = "right";
+        ctx.fillText(Math.round(maximo * i / 4), margen.izquierda - 8, y + 4);
+    }
+
+    ctx.strokeStyle = "#ed1683";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    datos.forEach((dato, indice) => {
+        const x = margen.izquierda +
+            (datos.length === 1 ? anchoGrafico / 2 : anchoGrafico * indice / (datos.length - 1));
+
+        const y = margen.arriba + altoGrafico -
+            (dato.puntos / maximo * altoGrafico);
+
+        if (indice === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    });
+
+    ctx.stroke();
+
+    datos.forEach((dato, indice) => {
+        const x = margen.izquierda +
+            (datos.length === 1 ? anchoGrafico / 2 : anchoGrafico * indice / (datos.length - 1));
+
+        const y = margen.arriba + altoGrafico -
+            (dato.puntos / maximo * altoGrafico);
+
+        ctx.fillStyle = "#ed1683";
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(x, alto - margen.abajo + 12);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "#151515";
+        ctx.textAlign = "left";
+        ctx.fillText(dato.nombre, 0, 0);
+        ctx.restore();
+    });
+}
     function mostrarContenido() {
     const indice = selectorCarrera.value;
 
