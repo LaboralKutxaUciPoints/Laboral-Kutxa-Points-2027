@@ -1413,11 +1413,30 @@ if (carrerasCorredora.length === 0) {
         );
 
         html += `<h4>PUNTOS UCI</h4>`;
-        html += puntos
-            ? `<p>${puntos.puntos} puntos</p>`
-            : `<p>Pendiente de publicar.</p>`;
+html += puntos
+    ? `<p>${puntos.puntos} puntos</p>`
+    : `<p>Pendiente de publicar.</p>`;
 
-        html += `</div>`;
+// VICTORIAS DE LA CORREDORA
+const victoriasCorredora = (carrera.victorias || []).filter(
+    victoria => victoria.nombre === nombre
+);
+
+html += `<h4>VICTORIAS</h4>`;
+
+if (victoriasCorredora.length > 0) {
+    victoriasCorredora.forEach(victoria => {
+        html += `<p>
+            ${victoria.tipoVictoria || "Victoria"}
+            ${victoria.etapa ? " · Etapa " + victoria.etapa : ""}
+            ${victoria.fecha ? " · " + victoria.fecha : ""}
+        </p>`;
+    });
+} else {
+    html += `<p>Sin victorias registradas en esta carrera.</p>`;
+}
+
+html += `</div>`;
     });
 }
 
