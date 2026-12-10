@@ -360,12 +360,7 @@ footer span {
     color: white;
     transform: translateY(-2px);
 }
-   #pestanas-resultados {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
+  
 #contenido-resultados {
     min-height: 120px;
     overflow-x: auto;
@@ -1370,19 +1365,19 @@ let html = "";
                         <th>TIEMPO</th>
                     </tr>
                 </thead>
-                <tbody>
-        carrera.resultados.etapa?.[etapaSeleccionada] &&
-carrera.resultados.etapa[etapaSeleccionada].length > 0
-  ? [...carrera.resultados.etapa[etapaSeleccionada]]
-    .sort((a, b) => a.posicion - b.posicion)
-    .map(resultado => `
-        <tr>
-            <td>${resultado.posicion}</td>
-            <td>${resultado.corredora}</td>
-            <td>${resultado.tiempo}</td>
-        </tr>
-    `).join("")
-    : crearFilasClasificacion(carrera)}
+               <tbody>
+                    ${carrera.resultados.etapa?.[etapaSeleccionada] &&
+                        carrera.resultados.etapa[etapaSeleccionada].length > 0
+                        ? [...carrera.resultados.etapa[etapaSeleccionada]]
+                            .sort((a, b) => a.posicion - b.posicion)
+                            .map(resultado => `
+                                <tr>
+                                    <td>${resultado.posicion}</td>
+                                    <td>${resultado.corredora}</td>
+                                    <td>${resultado.tiempo}</td>
+                                </tr>
+                            `).join("")
+                        : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
         `;
