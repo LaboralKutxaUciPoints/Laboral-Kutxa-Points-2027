@@ -1297,6 +1297,20 @@ function cerrarHistorial() {
         ctx.restore();
     });
 }
+    function actualizarFechaDatos() {
+    const elemento = document.getElementById("ultima-actualizacion");
+
+    if (!elemento) return;
+
+    const fecha = new Date();
+
+    elemento.textContent = "Última actualización: " +
+        fecha.toLocaleDateString("es-ES", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+}
     function mostrarContenido() {
     const indice = selectorCarrera.value;
 
