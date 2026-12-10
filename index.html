@@ -1161,7 +1161,21 @@ console.log("Resultados asociados a las carreras:", carreras2027);
                 };
             });
 
-        console.log("Puntos UCI cargados:", puntos);
+        carreras2027.forEach(carrera => {
+    carrera.resultados.puntos = puntos
+        .filter(punto => punto.idCarrera === carrera.id)
+        .map(punto => ({
+            corredora: punto.nombre,
+            puntos: punto.puntos,
+            tipoResultado: punto.tipoResultado,
+            posicion: punto.posicion,
+            fecha: punto.fecha
+        }));
+});
+
+actualizarClasificacionTemporada();
+
+console.log("Puntos UCI asociados a las carreras:", carreras2027);
 
     } catch (error) {
         console.error("Error al cargar puntos UCI:", error);
