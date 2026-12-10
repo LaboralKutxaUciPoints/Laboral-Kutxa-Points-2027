@@ -1000,7 +1000,9 @@ renderizarCorredorasDesdeSheets();
     cargarCalendarioDesdeSheets().then(() => {
         cargarParticipantesDesdeSheets().then(() => {
             cargarResultadosDesdeSheets().then(() => {
-                cargarPuntosUCIDesdeSheets();
+                cargarPuntosUCIDesdeSheets().then(() => {
+                    cargarVictoriasDesdeSheets();
+                });
             });
         });
     });
