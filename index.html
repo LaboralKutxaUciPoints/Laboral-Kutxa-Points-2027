@@ -1047,13 +1047,45 @@ corredoras2027 = filas.slice(1).map(fila => {
     };
 }).filter(corredora => corredora.id);
 
-console.log("Corredoras cargadas:", corredoras);
+console.log("Corredoras cargadas:", corredoras2027);
+
+renderizarCorredorasDesdeSheets();
 
     } catch (error) {
         console.error("Error al cargar las corredoras:", error);
     }
 }
     cargarCorredorasDesdeSheets();
+    function renderizarCorredorasDesdeSheets() {
+    const grid = document.querySelector(".corredoras-grid");
+
+    if (!grid || corredoras2027.length === 0) return;
+
+    grid.innerHTML = "";
+
+    corredoras2027.forEach(corredora => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "card";
+
+        const bandera = document.createElement("img");
+        bandera.src = `https://flagcdn.com/w40/${corredora.codigoPais}.png`;
+        bandera.alt = corredora.pais;
+        bandera.title = corredora.pais;
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = corredora.nombre;
+        nombre.style.cursor = "pointer";
+        nombre.title = `Ver historial de ${corredora.nombre}`;
+
+        nombre.addEventListener("click", () => {
+            abrirHistorial(corredora.nombre);
+        });
+
+        tarjeta.appendChild(bandera);
+        tarjeta.appendChild(nombre);
+        grid.appendChild(tarjeta);
+    });
+}
     function mostrarCalendario() {
          // SINCRONIZAR CARRERAS CON EL CALENDARIO
     Object.keys(calendario2027).forEach(mes => {
