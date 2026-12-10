@@ -1022,6 +1022,22 @@ function mostrarEtapas(carrera) {
         botonesEtapas.appendChild(boton);
     }
 }
+    async function cargarCorredorasDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_CORREDORAS);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar las corredoras");
+        }
+
+        const texto = await respuesta.text();
+
+        console.log("Datos de corredoras recibidos:", texto);
+
+    } catch (error) {
+        console.error("Error al cargar las corredoras:", error);
+    }
+}
     function mostrarCalendario() {
          // SINCRONIZAR CARRERAS CON EL CALENDARIO
     Object.keys(calendario2027).forEach(mes => {
