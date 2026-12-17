@@ -416,6 +416,29 @@ footer span {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+    @media (max-width: 500px) {
+    .panel-calendario {
+        padding: 10px;
+    }
+
+    .panel-calendario table {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .panel-calendario th,
+    .panel-calendario td {
+        padding: 8px 4px;
+        font-size: 11px;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    .bandera-pais {
+        width: 22px;
+        margin-right: 3px;
+    }
+}
 
 @media (max-width: 500px) {
     .inicio-grid {
