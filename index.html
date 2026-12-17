@@ -794,41 +794,80 @@ footer span {
 
    <!-- RESULTADOS -->
 <section id="resultados" class="section">
+
     <h2 class="section-title">RESULTADOS</h2>
 
-    <div class="card">
-        <h3>SELECCIONAR CARRERA</h3>
+    <div id="listado-carreras-resultados">
 
-        <select id="selector-carrera">
-            <option value="">Selecciona una carrera</option>
-        </select>
-   </div>
-
-    <div class="card">
-        <h3>INFORMACIÓN DE LA CARRERA</h3>
-        <div id="datos-ficha-carrera">
-            <p class="pendiente">Selecciona una carrera para consultar su información.</p>
+        <div class="panel-calendario">
+            <h3>ENERO</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CARRERA</th>
+                        <th>PAÍS</th>
+                        <th>CATEGORÍA UCI</th>
+                    </tr>
+                </thead>
+                <tbody id="resultados-enero"></tbody>
+            </table>
         </div>
+
+        <div class="panel-calendario">
+            <h3>FEBRERO</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CARRERA</th>
+                        <th>PAÍS</th>
+                        <th>CATEGORÍA UCI</th>
+                    </tr>
+                </thead>
+                <tbody id="resultados-febrero"></tbody>
+            </table>
+        </div>
+
+        <div class="panel-calendario">
+            <h3>MARZO</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CARRERA</th>
+                        <th>PAÍS</th>
+                        <th>CATEGORÍA UCI</th>
+                    </tr>
+                </thead>
+                <tbody id="resultados-marzo"></tbody>
+            </table>
+        </div>
+
+        <div id="resto-meses-resultados"></div>
+
     </div>
 
-    <div class="card">
-        <h3>ETAPAS</h3>
+    <div id="ficha-resultados" style="display:none;">
+
+        <button onclick="volverListadoResultados()">
+            VOLVER A RESULTADOS
+        </button>
+
+        <div id="datos-ficha-carrera"></div>
+
         <div id="botones-etapas"></div>
-    </div>
 
-    <div class="card">
         <div id="pestanas-resultados">
             <button class="tab-resultados active">ETAPA</button>
             <button class="tab-resultados">GENERAL</button>
             <button class="tab-resultados">PUNTOS UCI</button>
         </div>
 
-        <div id="contenido-resultados">
-            <p class="pendiente">
-                Selecciona una carrera para consultar sus resultados.
-            </p>
-        </div>
+        <div id="contenido-resultados"></div>
+
     </div>
+
 </section>
 
     <!-- PUNTOS UCI -->
