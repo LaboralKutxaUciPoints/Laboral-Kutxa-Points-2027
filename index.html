@@ -1788,6 +1788,12 @@ pestanaSeleccionada = "ETAPA";
 document.querySelectorAll(".tab-resultados").forEach(boton => {
     boton.classList.remove("active");
 });
+        const esCarreraUnDia = Number(carrera.etapas) <= 1;
+
+document.querySelectorAll(".tab-resultados").forEach(boton => {
+    const texto = boton.textContent.trim();
+    boton.style.display = esCarreraUnDia && texto !== "ETAPA" ? "none" : "";
+});
 
 document.querySelector(".tab-resultados").classList.add("active");
 
