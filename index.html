@@ -1950,7 +1950,7 @@ if (posicionRanking) {
             });
         }
     });
-       // ACTUALIZAR VICTORIAS DEL EQUIPO
+        // ACTUALIZAR VICTORIAS DEL EQUIPO
 let totalVictorias = 0;
 
 carreras2027.forEach(carrera => {
@@ -1958,6 +1958,12 @@ carreras2027.forEach(carrera => {
         totalVictorias += carrera.victorias.length;
     }
 });
+
+const elementoVictorias = document.getElementById("total-victorias");
+
+if (elementoVictorias) {
+    elementoVictorias.textContent = totalVictorias;
+}
 
 const elementoVictorias = document.getElementById("total-victorias");
 
