@@ -1839,13 +1839,19 @@ let html = "";
                         carrera.resultados.etapa[etapaSeleccionada].length > 0
                         ? [...carrera.resultados.etapa[etapaSeleccionada]]
                             .sort((a, b) => a.posicion - b.posicion)
-                            .map(resultado => `
-                                <tr>
-                                    <td>${resultado.posicion}</td>
-                                    <td>${resultado.corredora}</td>
-                                    <td>${resultado.tiempo}</td>
-                                </tr>
-                            `).join("")
+                            .map(resultado => {
+    const datoPuntos = (carrera.resultados.puntos || [])
+        .find(p => p.corredora === resultado.corredora);
+
+    return `
+        <tr>
+            <td>${resultado.posicion}</td>
+            <td>${resultado.corredora}</td>
+            <td>${resultado.tiempo}</td>
+            <td>${datoPuntos ? datoPuntos.puntos : "—"}</td>
+        </tr>
+    `;
+}).join("")
                         : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
