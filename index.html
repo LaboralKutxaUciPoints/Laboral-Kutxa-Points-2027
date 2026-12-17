@@ -963,22 +963,27 @@ function crearFilasClasificacion(carrera) {
     if (!carrera.participantes || carrera.participantes.length === 0) {
         return `
             <tr>
-                <td colspan="3" class="pendiente">
+                <td colspan="4" class="pendiente">
                     Participantes pendientes de confirmar.
                 </td>
             </tr>
         `;
     }
 
-    return carrera.participantes.map(corredora => `
-        <tr>
-            <td>—</td>
-            <td>${corredora}</td>
-            <td>—</td>
-        </tr>
-    `).join("");
-}
+    return carrera.participantes.map(corredora => {
+        const datoPuntos = (carrera.resultados?.puntos || [])
+            .find(p => p.corredora === corredora);
 
+        return `
+            <tr>
+                <td>—</td>
+                <td>${corredora}</td>
+                <td>—</td>
+                <td>${datoPuntos ? datoPuntos.puntos : "—"}</td>
+            </tr>
+        `;
+    }).join("");
+}
 const carreras2027 = [];
     const URL_CORREDORAS =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-r6MJuqlCp6jyzAcLAOpM6tANAfFOZbTMkL4q8NaSJ3Hrlbd-qAIAuSXHTgWKHooYAfDQUaoJH9HX/pub?gid=0&single=true&output=csv";
