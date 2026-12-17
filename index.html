@@ -1024,9 +1024,19 @@ function cargarCarreras() {
 }
 
 function mostrarEtapas(carrera) {
+
     botonesEtapas.innerHTML = "";
 
-    for (let i = 1; i <= carrera.etapas; i++) {
+    const numeroEtapas = Number(carrera.etapas) || 0;
+
+    // Las carreras de un día no muestran botones de etapas.
+    if (numeroEtapas <= 1) {
+        etapaSeleccionada = 1;
+        return;
+    }
+
+    for (let i = 1; i <= numeroEtapas; i++) {
+
         const boton = document.createElement("button");
 
         boton.textContent = "ETAPA " + i;
