@@ -1237,9 +1237,10 @@ cargarCorredorasDesdeSheets().then(() => {
     cargarCalendarioDesdeSheets().then(() => {
         cargarParticipantesDesdeSheets().then(() => {
             cargarResultadosDesdeSheets().then(() => {
-                cargarPuntosUCIDesdeSheets().then(() => {
-                    cargarVictoriasDesdeSheets();
-                });
+               cargarPuntosUCIDesdeSheets().then(() => {
+    cargarVictoriasDesdeSheets();
+    cargarFichajesDesdeSheets();
+});
             });
         });
     });
