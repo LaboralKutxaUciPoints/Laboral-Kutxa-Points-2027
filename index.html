@@ -1409,8 +1409,10 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
         if (calendario2027[mes]) {
             calendario2027[mes].push({
                 fecha: carrera.fecha || (
-                    carrera.fechaInicio + " - " + carrera.fechaFin
-                ),
+    carrera.fechaInicio === carrera.fechaFin
+        ? carrera.fechaInicio
+        : carrera.fechaInicio + " - " + carrera.fechaFin
+),
                 nombre: carrera.nombre,
                 pais: carrera.pais,
                 codigoPais: carrera.codigoPais,
