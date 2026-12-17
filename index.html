@@ -1924,7 +1924,16 @@ const elementoProximaCarrera = document.getElementById("proxima-carrera");
 
 if (elementoProximaCarrera) {
     if (carreras2027.length > 0) {
-        elementoProximaCarrera.textContent = carreras2027[0].nombre;
+        const carrera = carreras2027[0];
+
+        elementoProximaCarrera.innerHTML = `
+            <img src="https://flagcdn.com/w40/${carrera.codigoPais}.png"
+                 alt="${carrera.pais}"
+                 style="width: 25px; vertical-align: middle; margin-right: 6px;">
+            ${carrera.nombre}
+            <br>
+            <small>${carrera.fechaInicio || ""}</small>
+        `;
     } else {
         elementoProximaCarrera.textContent = "Pendiente de confirmar";
     }
