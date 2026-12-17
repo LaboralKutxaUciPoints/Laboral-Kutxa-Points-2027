@@ -1741,6 +1741,14 @@ function cerrarHistorial() {
             year: "numeric"
         });
 }
+    function volverListadoResultados() {
+
+    document.getElementById("ficha-resultados").style.display = "none";
+    document.getElementById("listado-carreras-resultados").style.display = "block";
+
+    indiceCarreraSeleccionada = null;
+
+}
     function abrirCarreraResultados(indice) {
 
 indiceCarreraSeleccionada = indice;
