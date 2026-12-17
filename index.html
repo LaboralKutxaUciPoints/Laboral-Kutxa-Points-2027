@@ -1945,20 +1945,6 @@ let html = "";
     contenidoResultados.innerHTML = html;
 }
  
-selectorCarrera.addEventListener("change", function() {
-    etapaSeleccionada = 1;
-
-    const indice = this.value;
-
-    if (indice !== "") {
-        mostrarEtapas(carreras2027[indice]);
-    } else {
-        botonesEtapas.innerHTML = "";
-    }
-
-    mostrarContenido();
-});
-
 document.querySelectorAll(".tab-resultados").forEach(boton => {
     boton.addEventListener("click", function() {
         document.querySelectorAll(".tab-resultados").forEach(tab => {
@@ -2061,7 +2047,6 @@ tbody.innerHTML = ordenada.map((c, i) => {
 function ordenarClasificacionUCI(clasificacion) {
     return [...clasificacion].sort((a, b) => b.puntos - a.puntos);
 }
-cargarCarreras();
 actualizarClasificacionTemporada();
     mostrarCalendario();
 </script>
