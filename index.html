@@ -503,16 +503,19 @@ footer span {
         margin-right: 5px;
     }
 }
-    @media (max-width: 500px) {
+  @media (max-width: 500px) {
     nav {
-        gap: 6px;
-        padding: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        padding: 8px;
     }
 
     nav button {
-        flex: 1 1 30%;
-        padding: 10px 8px;
+        width: 100%;
+        padding: 12px 3px;
         font-size: 11px;
+        white-space: nowrap;
     }
 }
     .buscador-corredoras {
