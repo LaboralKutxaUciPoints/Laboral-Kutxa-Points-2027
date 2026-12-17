@@ -1819,42 +1819,6 @@ const carrera = carreras2027[indice];
     };
 }
 
-// ACTUALIZAR FICHA DE LA CARRERA
-const ficha = document.getElementById("datos-ficha-carrera");
-
-if (ficha) {
-    ficha.innerHTML = `
-        <div class="info-carrera">
-            <h3>${carrera.nombre}</h3>
-
-            <p>
-                <strong>FECHAS:</strong>
-                ${carrera.fechaInicio || "Pendiente"} -
-                ${carrera.fechaFin || "Pendiente"}
-            </p>
-
-            <p>
-                <strong>PAÍS:</strong>
-                ${carrera.codigoPais
-                    ? `<img src="https://flagcdn.com/w40/${carrera.codigoPais}.png"
-                         alt="${carrera.pais || "País"}"
-                         style="width: 25px; vertical-align: middle;">`
-                    : ""}
-                ${carrera.pais || "Pendiente de confirmar"}
-            </p>
-
-            <p>
-                <strong>CATEGORÍA UCI:</strong>
-                ${carrera.categoria || "Pendiente"}
-            </p>
-
-            <p>
-                <strong>ETAPAS:</strong>
-                ${carrera.etapas}
-            </p>
-        </div>
-    `;
-}
 
 let html = "";
 
