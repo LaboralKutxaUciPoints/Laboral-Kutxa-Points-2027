@@ -1864,22 +1864,29 @@ let html = "";
             <table class="tabla-resultados">
                 <thead>
                     <tr>
-                        <th>POSICIÓN</th>
-                        <th>CORREDORA</th>
-                        <th>TIEMPO</th>
+                     <th>POSICIÓN</th>
+<th>CORREDORA</th>
+<th>TIEMPO</th>
+<th>PUNTOS UCI</th>
                     </tr>
                 </thead>
                 <tbody>
                 ${resultadosGenerales.length > 0
                     ? [...resultadosGenerales]
                         .sort((a, b) => a.posicion - b.posicion)
-                        .map(resultado => `
-                            <tr>
-                                <td>${resultado.posicion}</td>
-                                <td>${resultado.corredora}</td>
-                                <td>${resultado.tiempo}</td>
-                            </tr>
-                        `).join("")
+                        .map(resultado => {
+    const datoPuntos = (carrera.resultados.puntos || [])
+        .find(p => p.corredora === resultado.corredora);
+
+    return `
+        <tr>
+            <td>${resultado.posicion}</td>
+            <td>${resultado.corredora}</td>
+            <td>${resultado.tiempo}</td>
+            <td>${datoPuntos ? datoPuntos.puntos : "—"}</td>
+        </tr>
+    `;
+}).join("")
                     : crearFilasClasificacion(carrera)}
                 </tbody>
             </table>
