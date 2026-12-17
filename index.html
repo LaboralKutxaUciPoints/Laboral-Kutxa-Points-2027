@@ -1523,18 +1523,17 @@ function mostrarListadoResultados() {
     });
 }
     function registrarCarrera(carrera) {
+
     carreras2027.push(carrera);
 
-    cargarCarreras();
-
-    selectorCarrera.value = carreras2027.length - 1;
-
     etapaSeleccionada = 1;
+    indiceCarreraSeleccionada = null;
 
-    mostrarEtapas(carrera);
     mostrarCalendario();
-    mostrarContenido();
+    mostrarListadoResultados();
+
     actualizarClasificacionTemporada();
+
 }
     function filtrarCorredoras() {
     const busqueda = document.getElementById("buscar-corredora").value.toLowerCase().trim();
