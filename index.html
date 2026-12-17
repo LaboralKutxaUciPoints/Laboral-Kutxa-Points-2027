@@ -1229,7 +1229,11 @@ function renderizarFichajes() {
             </td>
             <td>${corredora.procedencia || "Pendiente"}</td>
             <td>${corredora.contrato || "Pendiente"}</td>
-            <td>${corredora.estado || "Pendiente"}</td>
+           <td>
+    <span class="estado-fichaje ${corredora.estado ? corredora.estado.toLowerCase() : 'pendiente'}">
+        ${corredora.estado || "Pendiente"}
+    </span>
+</td>
         </tr>
     `).join("");
 }
