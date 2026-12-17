@@ -1926,14 +1926,14 @@ if (elementoProximaCarrera) {
     if (carreras2027.length > 0) {
         const carrera = carreras2027[0];
 
-        elementoProximaCarrera.innerHTML = `
-            <img src="https://flagcdn.com/w40/${carrera.codigoPais}.png"
-                 alt="${carrera.pais}"
-                 style="width: 25px; vertical-align: middle; margin-right: 6px;">
-            ${carrera.nombre}
-            <br>
-            <small>${carrera.fechaInicio || ""}</small>
-        `;
+       elementoProximaCarrera.innerHTML = `
+    <img src="https://flagcdn.com/w40/${carrera.codigoPais}.png"
+         alt="${carrera.pais}"
+         style="width: 25px; vertical-align: middle; margin-right: 6px;">
+    <small>${carrera.fechaInicio || ""}</small>
+    <br>
+    ${carrera.nombre}
+`;
     } else {
         elementoProximaCarrera.textContent = "Pendiente de confirmar";
     }
