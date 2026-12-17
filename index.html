@@ -2030,7 +2030,10 @@ tbody.innerHTML = ordenada.map((c, i) => {
     return `
         <tr>
             <td>${posicion}</td>
-            <td>${c.corredora}</td>
+           <td>
+    ${c.corredora}
+    ${posicion === 1 ? '<span class="distintivo-lider">★ LÍDER</span>' : ''}
+</td>
             <td>${c.puntos}</td>
         </tr>
     `;
