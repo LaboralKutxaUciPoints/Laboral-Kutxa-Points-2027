@@ -1431,6 +1431,84 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
         `).join("");
     });
 }
+
+    function mostrarListadoResultados() {
+
+    const contenedor = document.getElementById("listado-carreras-resultados");
+
+    if (!contenedor) return;
+
+    const meses = [
+        "enero", "febrero", "marzo", "abril",
+        "mayo", "junio", "julio", "agosto",
+        "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    contenedor.innerHTML = "";
+
+    meses.forEach(mes => {
+
+        const carrerasMes = carreras2027
+            .filter(carrera => carrera.mes === mes);
+
+        let filas = "";
+
+        if (carrerasMes.length === 0) {
+
+            filas = `
+                <tr>
+                    <td colspan="4" class="pendiente">
+                        Resultados pendientes de publicar.
+                    </td>
+                </tr>
+            `;
+
+        } else {
+
+            filas = carrerasMes.map(carrera => {
+
+                const indice = carreras2027.indexOf(carrera);
+
+                return `
+                    <tr>
+                        <td>${carrera.fechaInicio || "Pendiente"}</td>
+                        <td>
+                            <a href="#" onclick="abrirCarreraResultados(${indice}); return false;">
+                                ${carrera.nombre}
+                            </a>
+                        </td>
+                        <td>
+                            ${carrera.codigoPais
+                                ? `<img class="bandera-pais" src="https://flagcdn.com/w40/${carrera.codigoPais}.png" alt="${carrera.pais}">`
+                                : ""}
+                            ${carrera.pais || ""}
+                        </td>
+                        <td>${carrera.categoria || "Pendiente"}</td>
+                    </tr>
+                `;
+
+            }).join("");
+        }
+
+        contenedor.innerHTML += `
+            <div class="panel-calendario">
+                <h3>${mes.toUpperCase()}</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>FECHA</th>
+                            <th>CARRERA</th>
+                            <th>PAÍS</th>
+                            <th>CATEGORÍA UCI</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filas}</tbody>
+                </table>
+            </div>
+        `;
+
+    });
+}
     function registrarCarrera(carrera) {
     carreras2027.push(carrera);
 
