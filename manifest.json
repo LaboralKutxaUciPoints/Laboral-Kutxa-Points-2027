@@ -1,0 +1,19 @@
+{
+  "name": "LABORAL KUTXA UCI POINTS",
+  "short_name": "LK UCI POINTS",
+  "description": "Estadísticas y puntos UCI del equipo Laboral Kutxa-Fundación Euskadi.",
+  "start_url": "/Laboral-Kutxa-Points-2027/",
+  "scope": "/Laboral-Kutxa-Points-2027/",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#151515",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/Laboral-Kutxa-Points-2027/favicon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
