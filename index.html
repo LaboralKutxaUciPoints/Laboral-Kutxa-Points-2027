@@ -1178,7 +1178,61 @@ renderizarCorredorasDesdeSheets();
     }
 }
    cargarUltimaHoraDesdeSheets();
+let fichajes2027 = [];
 
+async function cargarFichajesDesdeSheets() {
+    try {
+        const respuesta = await fetch(URL_FICHAJES);
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar los fichajes");
+        }
+
+        const texto = await respuesta.text();
+        const filas = texto.trim().split(/\r?\n/);
+
+        fichajes2027 = filas.slice(1).map(fila => {
+            const columnas = fila.split(",");
+
+            return {
+                id: columnas[0],
+                nombre: columnas[1],
+                pais: columnas[2],
+                codigoPais: columnas[3],
+                procedencia: columnas[4],
+                contrato: columnas[5],
+                estado: columnas[6]
+            };
+        }).filter(corredora => corredora.id);
+
+        renderizarFichajes();
+
+        console.log("Fichajes cargados:", fichajes2027);
+
+    } catch (error) {
+        console.error("Error al cargar los fichajes:", error);
+    }
+}
+
+function renderizarFichajes() {
+    const tabla = document.getElementById("tabla-fichajes");
+
+    if (!tabla) return;
+
+    tabla.innerHTML = fichajes2027.map(corredora => `
+        <tr>
+            <td>
+                <img src="https://flagcdn.com/w40/${corredora.codigoPais}.png"
+                     alt="${corredora.pais}"
+                     class="bandera-pais">
+                ${corredora.nombre}
+            </td>
+            <td>${corredora.procedencia || "Pendiente"}</td>
+            <td>${corredora.contrato || "Pendiente"}</td>
+            <td>${corredora.estado || "Pendiente"}</td>
+        </tr>
+    `).join("");
+}
 cargarCorredorasDesdeSheets().then(() => {
     cargarCalendarioDesdeSheets().then(() => {
         cargarParticipantesDesdeSheets().then(() => {
