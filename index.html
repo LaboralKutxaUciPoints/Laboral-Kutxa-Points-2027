@@ -1742,15 +1742,15 @@ function cerrarHistorial() {
         });
 }
     function mostrarContenido() {
-    const indice = selectorCarrera.value;
+    const indice = indiceCarreraSeleccionada;
 
-   if (indice === "" || !carreras2027[indice]) {
+if (indice === null || !carreras2027[indice]) {
     contenidoResultados.innerHTML =
-        '<p class="pendiente">Carreras pendientes de confirmar.</p>';
+        '<p class="pendiente">Selecciona una carrera para consultar sus resultados.</p>';
     return;
 }
 
-   const carrera = carreras2027[indice];
+const carrera = carreras2027[indice];
         if (!carrera.resultados) {
     carrera.resultados = {
         etapa: {},
