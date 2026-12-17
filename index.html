@@ -2022,6 +2022,16 @@ actualizarClasificacionTemporada();
     mostrarCalendario();
 </script>
 
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register(
+            "/Laboral-Kutxa-Points-2027/service-worker.js"
+        );
+    });
+}
+</script>
+
 <footer>
     LABORAL KUTXA <span>UCI POINTS</span> · TEMPORADA 2027
 
