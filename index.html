@@ -686,6 +686,36 @@ footer span {
     background: #eeeeee;
     color: #666666;
 }
+    /* ADAPTACIÓN MÓVIL DE FICHAJES */
+@media (max-width: 500px) {
+    #fichajes .card {
+        padding: 8px;
+        overflow-x: hidden;
+    }
+
+    #fichajes table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #fichajes th,
+    #fichajes td {
+        padding: 8px 3px;
+        font-size: 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #fichajes .bandera-pais {
+        width: 18px;
+        margin-right: 2px;
+    }
+
+    #fichajes .estado-fichaje {
+        font-size: 9px;
+        padding: 4px 5px;
+    }
+}
 </style>
 </head>
 
