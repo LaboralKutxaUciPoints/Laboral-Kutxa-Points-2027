@@ -1303,12 +1303,13 @@ cargarCorredorasDesdeSheets().then(() => {
             cargarResultadosDesdeSheets().then(() => {
                cargarPuntosUCIDesdeSheets().then(() => {
     cargarVictoriasDesdeSheets();
-    cargarFichajesDesdeSheets();
 });
             });
         });
     });
 });
+    cargarFichajesDesdeSheets();
+    
     function renderizarCorredorasDesdeSheets() {
     const grid = document.querySelector(".corredoras-grid");
 
