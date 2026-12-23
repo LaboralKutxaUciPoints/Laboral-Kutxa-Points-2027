@@ -1182,32 +1182,47 @@ function mostrarEtapas(carrera) {
 
     botonesEtapas.innerHTML = "";
 
-    const numeroEtapas = Number(carrera.etapas) || 0;
+    const numeroEtapas = Number(carrera.etapas) || 1;
 
-    // Las carreras de un día no muestran botones de etapas.
-    if (numeroEtapas <= 1) {
-        etapaSeleccionada = 1;
-        return;
-    }
-
+    // Crear un botón para cada etapa.
     for (let i = 1; i <= numeroEtapas; i++) {
 
         const boton = document.createElement("button");
 
         boton.textContent = "ETAPA " + i;
+        boton.classList.add("tab-resultados");
 
-        if (i === etapaSeleccionada) {
+        if (pestanaSeleccionada === "ETAPA" && i === etapaSeleccionada) {
             boton.classList.add("active");
         }
 
         boton.onclick = function() {
             etapaSeleccionada = i;
+            pestanaSeleccionada = "ETAPA";
             mostrarEtapas(carrera);
             mostrarContenido();
         };
 
         botonesEtapas.appendChild(boton);
     }
+
+    // Crear el botón GENERAL.
+    const botonGeneral = document.createElement("button");
+
+    botonGeneral.textContent = "GENERAL";
+    botonGeneral.classList.add("tab-resultados");
+
+    if (pestanaSeleccionada === "GENERAL") {
+        botonGeneral.classList.add("active");
+    }
+
+    botonGeneral.onclick = function() {
+        pestanaSeleccionada = "GENERAL";
+        mostrarEtapas(carrera);
+        mostrarContenido();
+    };
+
+    botonesEtapas.appendChild(botonGeneral);
 }
     let corredoras2027 = [];
     async function cargarCorredorasDesdeSheets() {
