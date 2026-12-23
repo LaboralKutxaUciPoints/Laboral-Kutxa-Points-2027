@@ -1852,154 +1852,155 @@ function abrirHistorial(nombre) {
     historial.style.display = "block";
     document.getElementById("nombre-historial").textContent = nombre;
 
-    const meses = [
-        "enero", "febrero", "marzo", "abril",
-        "mayo", "junio", "julio", "agosto",
-        "septiembre", "octubre", "noviembre", "diciembre"
-    ];
-
     const carrerasCorredora = carreras2027.filter(carrera =>
         carrera.participantes &&
         carrera.participantes.includes(nombre)
     );
-     console.log("Corredora seleccionada:", nombre);
-console.log("Carreras cargadas:", carreras2027);
 
     const formatearFecha = fecha => {
-        if (!fecha) return "";
+        if (!fecha) return "Pendiente";
 
         const partes = fecha.split(/[\/-]/);
 
         if (partes.length === 3) {
             if (partes[0].length === 4) {
-                return `${partes[2]}.${partes[1]}`;
+                return `${partes[2]}.${partes[1]}.${partes[0]}`;
             }
-            return `${partes[0]}.${partes[1]}`;
+            return `${partes[0]}.${partes[1]}.${partes[2]}`;
         }
 
         return fecha;
     };
 
-    let html = `
-        <div class="perfil-carrera">
-            <table class="perfil-tabla">
-                <thead>
-                    <tr>
-                        <th>DATE</th>
-                        <th>POS</th>
-                        <th>GC</th>
-                        <th>RACE</th>
-                        <th>CAT</th>
-                        <th>UCI</th>
-                    </tr>
-                </thead>
-                <tbody>
-    `;
+    let html = "";
 
     if (carrerasCorredora.length === 0) {
-        html += `
-            <tr>
-                <td colspan="6">Historial pendiente de actualizar.</td>
-            </tr>
+        html = `
+            <p class="pendiente">
+                Historial pendiente de actualizar.
+            </p>
         `;
     } else {
 
-        meses.forEach(mes => {
-            const carrerasMes = carrerasCorredora.filter(
-                carrera => (carrera.mes || "").toLowerCase() === mes
+        carrerasCorredora.forEach(carrera => {
+
+            const puntos = carrera.resultados?.puntos || [];
+
+            const general = (carrera.resultados?.general || []).find(
+                dato => dato.corredora === nombre
             );
 
-            if (carrerasMes.length === 0) return;
+            const numeroEtapas = Number(carrera.etapas) || 0;
+            const detalleEtapas = carrera.detalleEtapas || [];
+
+            const fechaFinal = formatearFecha(
+                carrera.fechaFin || carrera.fechaInicio
+            );
 
             html += `
-                <tr class="perfil-mes">
-                    <td colspan="6">${mes.toUpperCase()}</td>
-                </tr>
+                <div class="perfil-carrera">
+
+                    <div class="perfil-carrera-cabecera">
+                        <h3>${carrera.nombre}</h3>
+                        <div class="perfil-fecha-final">
+                            FINALIZA: ${fechaFinal}
+                        </div>
+                    </div>
+
+                    <table class="perfil-tabla">
+                        <thead>
+                            <tr>
+                                <th>FECHA</th>
+                                <th>ETAPA</th>
+                                <th>POS</th>
+                                <th>GC</th>
+                                <th>UCI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
             `;
 
-            carrerasMes.forEach(carrera => {
-                const puntos = carrera.resultados?.puntos || [];
+            if (numeroEtapas > 1) {
 
-                const general = (carrera.resultados?.general || []).find(
-                    dato => dato.corredora === nombre
-                );
+                for (let etapa = 1; etapa <= numeroEtapas; etapa++) {
 
-                const numeroEtapas = Number(carrera.etapas) || 0;
-                 const detalleEtapa = carrera.detalleEtapas || [];
-
-                if (numeroEtapas > 1) {
-
-                    const totalFilas = numeroEtapas + 1;
-
-                    for (let etapa = 1; etapa <= numeroEtapas; etapa++) {
-                         const fechaEtapa = detalleEtapa.find(e => Number(e.numero) === etapa)?.fecha;
-
-                        const resultado = (
-                            carrera.resultados?.etapa?.[String(etapa)] || []
-                        ).find(dato => dato.corredora === nombre);
-
-                        const punto = puntos.find(dato =>
-                            dato.corredora === nombre &&
-                            dato.tipoResultado === `Etapa ${etapa}`
-                        );
-
-                       html += `
-    <tr>
-        <td>${formatearFecha(fechaEtapa)}</td>
-        <td>${resultado?.posicion ?? ""}</td>
-        <td>${general?.posicion ?? ""}</td>
-        <td>
-            <strong>Etapa ${etapa}</strong><br>
-            ${detalleEtapa.find(e => Number(e.numero) === etapa)?.nombre || ""}
-        </td>
-        <td>${carrera.categoria || ""}</td>
-        <td class="perfil-puntos">${punto ? punto.puntos : ""}</td>
-    </tr>
-`;
-                    }
-
-                    html += `
-                       <tr>
-    <td></td>
-    <td>G</td>
-    <td>${general?.posicion ?? ""}</td>
-    <td></td>
-    <td></td>
-    <td></td>
-</tr>
-                    `;
-
-                } else {
+                    const datoEtapa = detalleEtapas.find(
+                        e => Number(e.numero) === etapa
+                    );
 
                     const resultado = (
-                        carrera.resultados?.etapa?.["1"] || []
+                        carrera.resultados?.etapa?.[String(etapa)] || []
                     ).find(dato => dato.corredora === nombre);
 
                     const punto = puntos.find(dato =>
                         dato.corredora === nombre &&
-                        dato.tipoResultado === "Carrera"
+                        dato.tipoResultado === `Etapa ${etapa}`
                     );
 
                     html += `
                         <tr>
-                           <td>${formatearFecha(punto?.fecha || carrera.fechaInicio)}</td>
-                            <td>${resultado?.posicion ?? punto?.posicion ?? ""}</td>
-                            <td></td>
-                            <td><strong>${carrera.nombre}</strong></td>
-                            <td>${carrera.categoria || ""}</td>
-                            <td class="perfil-puntos">${punto ? punto.puntos : ""}</td>
+                            <td>${formatearFecha(datoEtapa?.fecha)}</td>
+                            <td>
+                                <strong>Etapa ${etapa}</strong>
+                                ${datoEtapa?.nombre ? `<br>${datoEtapa.nombre}` : ""}
+                            </td>
+                            <td>${resultado?.posicion ?? "—"}</td>
+                            <td>—</td>
+                            <td class="perfil-puntos">
+                                ${punto ? punto.puntos : "—"}
+                            </td>
                         </tr>
                     `;
                 }
-            });
+
+                const puntoGeneral = puntos.find(dato =>
+                    dato.corredora === nombre &&
+                    dato.tipoResultado === "General"
+                );
+
+                html += `
+                    <tr class="perfil-general">
+                        <td>${fechaFinal}</td>
+                        <td><strong>GENERAL</strong></td>
+                        <td>—</td>
+                        <td>${general?.posicion ?? "—"}</td>
+                        <td class="perfil-puntos">
+                            ${puntoGeneral ? puntoGeneral.puntos : "—"}
+                        </td>
+                    </tr>
+                `;
+
+            } else {
+
+                const resultado = (
+                    carrera.resultados?.etapa?.["1"] || []
+                ).find(dato => dato.corredora === nombre);
+
+                const punto = puntos.find(dato =>
+                    dato.corredora === nombre &&
+                    dato.tipoResultado === "Carrera"
+                );
+
+                html += `
+                    <tr>
+                        <td>${formatearFecha(punto?.fecha || carrera.fechaInicio)}</td>
+                        <td><strong>CARRERA</strong></td>
+                        <td>${resultado?.posicion ?? punto?.posicion ?? "—"}</td>
+                        <td>—</td>
+                        <td class="perfil-puntos">
+                            ${punto ? punto.puntos : "—"}
+                        </td>
+                    </tr>
+                `;
+            }
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
         });
     }
-
-    html += `
-                </tbody>
-            </table>
-        </div>
-    `;
 
     document.getElementById("contenido-historial").innerHTML = html;
 }
