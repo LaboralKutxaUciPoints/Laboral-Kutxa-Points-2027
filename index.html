@@ -1838,8 +1838,8 @@ function mostrarListadoResultados() {
                 const indice = carreras2027.indexOf(carrera);
 
                 return `
-                    <tr>
-                        <td>${carrera.fechaInicio || "Pendiente"}</td>
+    <tr class="${carrera.seleccion ? 'carrera-seleccion' : ''}">
+        <td>${carrera.fechaInicio || "Pendiente"}</td>
                         <td>
                             <a href="#" onclick="abrirCarreraResultados(${indice}); return false;">
                                 ${carrera.nombre}
