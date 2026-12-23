@@ -2002,7 +2002,7 @@ const fechaFinal = new Date(fechaOriginal + "T12:00:00")
 
                     html += `
                         <tr>
-                            <td>${formatearFecha(datoEtapa?.fecha)}</td>
+                           <td>${datoEtapa?.fecha ? new Date(datoEtapa.fecha + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" }).toUpperCase() : "—"}</td>
                             <td>
                                 <strong>Etapa ${etapa}</strong>
                                 ${datoEtapa?.nombre ? `<br>${datoEtapa.nombre}` : ""}
