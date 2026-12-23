@@ -1938,21 +1938,19 @@ function abrirHistorial(nombre) {
                             dato.tipoResultado === `Etapa ${etapa}`
                         );
 
-                        html += `
-                            <tr>
-                                <td>${formatearFecha(punto?.fecha)}</td>
-                                <td>${resultado?.posicion ?? ""}</td>
-                                <td>${general?.posicion ?? ""}</td>
-                                ${etapa === 1 ? `
-                                   <td>
-    <strong>Etapa ${etapa}</strong><br>
-    ${detalleEtapa.find(e => Number(e.numero) === etapa)?.nombre || ""}
-</td>
-                                    <td>${carrera.categoria || ""}</td>
-                                ` : ""}
-                                <td class="perfil-puntos">${punto ? punto.puntos : ""}</td>
-                            </tr>
-                        `;
+                       html += `
+    <tr>
+        <td>${formatearFecha(punto?.fecha)}</td>
+        <td>${resultado?.posicion ?? ""}</td>
+        <td>${general?.posicion ?? ""}</td>
+        <td>
+            <strong>Etapa ${etapa}</strong><br>
+            ${detalleEtapa.find(e => Number(e.numero) === etapa)?.nombre || ""}
+        </td>
+        <td>${carrera.categoria || ""}</td>
+        <td class="perfil-puntos">${punto ? punto.puntos : ""}</td>
+    </tr>
+`;
                     }
 
                     html += `
