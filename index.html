@@ -1980,7 +1980,7 @@ console.log("Carreras cargadas:", carreras2027);
 
                     html += `
                         <tr>
-                            <td>${formatearFecha(punto?.fecha || carrera.fecha)}</td>
+                           <td>${formatearFecha(punto?.fecha || carrera.fechaInicio)}</td>
                             <td>${resultado?.posicion ?? punto?.posicion ?? ""}</td>
                             <td></td>
                             <td><strong>${carrera.nombre}</strong></td>
