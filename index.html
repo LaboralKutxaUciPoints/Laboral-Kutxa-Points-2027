@@ -2062,7 +2062,7 @@ let html = "";
             <td>${resultado.posicion}</td>
             <td>${resultado.corredora}</td>
             <td>${resultado.tiempo}</td>
-        <td>${totalPuntos > 0 ? totalPuntos : "—"}</td>
+        <td>${datoPuntos ? datoPuntos.puntos : "—"}</td>
         </tr>
     `;
 }).join("")
