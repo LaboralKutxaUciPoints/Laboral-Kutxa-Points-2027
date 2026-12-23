@@ -1922,13 +1922,13 @@ function abrirHistorial(nombre) {
 
                 const numeroEtapas = Number(carrera.etapas) || 0;
                  const detalleEtapa = carrera.detalleEtapas || [];
-                 const fechaEtapa = detalleEtapa.find(e => Number(e.numero) === etapa)?.fecha;
 
                 if (numeroEtapas > 1) {
 
                     const totalFilas = numeroEtapas + 1;
 
                     for (let etapa = 1; etapa <= numeroEtapas; etapa++) {
+                         const fechaEtapa = detalleEtapa.find(e => Number(e.numero) === etapa)?.fecha;
 
                         const resultado = (
                             carrera.resultados?.etapa?.[String(etapa)] || []
