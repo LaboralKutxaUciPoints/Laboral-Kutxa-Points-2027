@@ -1990,12 +1990,7 @@ function abrirHistorial(nombre) {
             const detalleEtapas = carrera.detalleEtapas || [];
 
           const fechaOriginal = carrera.fechaFin || carrera.fechaInicio;
-const fechaFinal = new Date(fechaOriginal + "T12:00:00")
-    .toLocaleDateString("es-ES", {
-        day: "numeric",
-        month: "long"
-    })
-    .toUpperCase();
+const fechaFinal = formatearFecha(fechaOriginal);
 
             html += `
                 <div class="perfil-carrera">
