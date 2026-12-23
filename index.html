@@ -695,6 +695,79 @@ footer span {
 #calendario .panel-calendario table tbody tr.carrera-seleccion td:first-child {
     border-left: 5px solid #d4a017;
 }
+     /* NUEVO DISEÑO DE LA FICHA DE CADA CORREDORA */
+
+#historial-corredora {
+    padding: 25px;
+    border-top: 5px solid var(--pink);
+}
+
+#nombre-historial {
+    font-size: 28px;
+    margin: 15px 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--pink);
+}
+
+.perfil-carrera {
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.perfil-carrera h3 {
+    background: var(--black);
+    color: white;
+    padding: 15px;
+    margin: 0;
+    font-size: 16px;
+}
+
+.perfil-tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.perfil-tabla th {
+    background: #f1f1f1;
+    color: #333;
+    text-align: left;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.perfil-tabla td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.perfil-tabla tr:last-child td {
+    border-bottom: none;
+}
+
+.perfil-puntos {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+    #historial-corredora {
+        padding: 12px;
+    }
+
+    #nombre-historial {
+        font-size: 23px;
+    }
+
+    .perfil-tabla th,
+    .perfil-tabla td {
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+}
 </style>
 </head>
 
