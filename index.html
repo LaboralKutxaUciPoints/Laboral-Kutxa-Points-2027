@@ -1602,8 +1602,28 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
 }
     async function cargarCalendarioDesdeSheets() {
     try {
-        const respuesta = await fetch(URL_CALENDARIO);
+        const [respuesta, respuestaEtapas] = await Promise.all([
+            fetch(URL_CALENDARIO),
+            fetch(URL_ETAPAS)
+        ]);
+
         const texto = await respuesta.text();
+        const textoEtapas = await respuestaEtapas.text();
+
+        const filasEtapas = textoEtapas.trim().split(/\r?\n/).slice(1);
+
+        const todasLasEtapas = filasEtapas
+            .filter(fila => fila.trim() !== "")
+            .map(fila => {
+                const columnas = fila.split(",");
+
+                return {
+                    idCarrera: columnas[0]?.trim(),
+                    numero: columnas[1]?.trim(),
+                    fecha: columnas[2]?.trim(),
+                    nombre: columnas[3]?.trim()
+                };
+            });
 
         const filas = texto.trim().split(/\r?\n/).slice(1);
 
@@ -1612,8 +1632,10 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
             .map(fila => {
                 const columnas = fila.split(",");
 
+                const id = columnas[0]?.trim();
+
                 return {
-                    id: columnas[0]?.trim(),
+                    id: id,
                     mes: columnas[1]?.trim().toLowerCase(),
                     fechaInicio: columnas[2]?.trim(),
                     fechaFin: columnas[3]?.trim(),
@@ -1621,10 +1643,15 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
                     pais: columnas[5]?.trim(),
                     codigoPais: columnas[6]?.trim(),
                     categoria: columnas[7]?.trim(),
-                   etapas: Number(columnas[8]) || 0,
-tipo: columnas[9]?.trim().toUpperCase() || "EQUIPO",
-seleccion: columnas[10]?.trim() || "",
-participantes: [],
+                    etapas: Number(columnas[8]) || 0,
+                    tipo: columnas[9]?.trim().toUpperCase() || "EQUIPO",
+                    seleccion: columnas[10]?.trim() || "",
+                    participantes: [],
+
+                    detalleEtapas: todasLasEtapas.filter(
+                        etapa => etapa.idCarrera === id
+                    ),
+
                     resultados: {
                         etapa: {},
                         general: [],
