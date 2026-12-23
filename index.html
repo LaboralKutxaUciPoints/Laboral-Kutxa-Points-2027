@@ -1549,8 +1549,10 @@ console.log("Victorias asociadas a las carreras:", carreras2027);
                     pais: columnas[5]?.trim(),
                     codigoPais: columnas[6]?.trim(),
                     categoria: columnas[7]?.trim(),
-                    etapas: Number(columnas[8]) || 0,
-                    participantes: [],
+                   etapas: Number(columnas[8]) || 0,
+tipo: columnas[9]?.trim().toUpperCase() || "EQUIPO",
+seleccion: columnas[10]?.trim() || "",
+participantes: [],
                     resultados: {
                         etapa: {},
                         general: [],
