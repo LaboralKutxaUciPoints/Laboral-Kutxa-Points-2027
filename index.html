@@ -1860,6 +1860,8 @@ function abrirHistorial(nombre) {
         carrera.participantes &&
         carrera.participantes.includes(nombre)
     );
+     console.log("Corredora seleccionada:", nombre);
+console.log("Carreras cargadas:", carreras2027);
 
     const formatearFecha = fecha => {
         if (!fecha) return "";
