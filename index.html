@@ -1823,52 +1823,81 @@ function abrirHistorial(nombre) {
         html = '<p class="pendiente">Historial de carreras pendiente de actualizar.</p>';
     } else {
         carrerasCorredora.forEach(carrera => {
+            const etapas = carrera.resultados?.etapa || {};
+            const puntos = carrera.resultados?.puntos || [];
 
-            html += `<div class="info-carrera">
-                <h3>${carrera.nombre}</h3>
+            const numerosEtapas = new Set([
+                ...Object.keys(etapas),
+                ...puntos
+                    .map(p => {
+                        const coincidencia = p.tipoResultado?.match(/^Etapa (\d+)$/);
+                        return coincidencia ? coincidencia[1] : null;
+                    })
+                    .filter(Boolean)
+            ]);
 
-                <h4>RESULTADOS</h4>`;
+            const listaEtapas = [...numerosEtapas].sort(
+                (a, b) => Number(a) - Number(b)
+            );
 
-            let hayResultados = false;
+            html += `
+                <div class="perfil-carrera">
+                    <h3>${carrera.nombre}</h3>
+                    <table class="perfil-tabla">
+                        <thead>
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Posición</th>
+                                <th>Tiempo</th>
+                                <th>Puntos UCI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
 
-            if (carrera.resultados && carrera.resultados.etapa) {
-                Object.keys(carrera.resultados.etapa).forEach(etapa => {
-                    const resultado = carrera.resultados.etapa[etapa].find(
+            if (listaEtapas.length > 0) {
+                listaEtapas.forEach(etapa => {
+                    const resultado = (etapas[etapa] || []).find(
                         dato => dato.corredora === nombre
                     );
 
-                    if (resultado) {
-                        hayResultados = true;
-                        html += `<p>Etapa ${etapa}: ${resultado.posicion} posición · ${resultado.tiempo}</p>`;
-                    }
+                    const punto = puntos.find(
+                        dato =>
+                            dato.corredora === nombre &&
+                            dato.tipoResultado === `Etapa ${etapa}`
+                    );
+
+                    html += `
+                        <tr>
+                            <td>Etapa ${etapa}</td>
+                            <td>${resultado ? resultado.posicion : (punto?.posicion || "—")}</td>
+                            <td>${resultado ? resultado.tiempo : "—"}</td>
+                            <td class="perfil-puntos">${punto ? punto.puntos : "—"}</td>
+                        </tr>
+                    `;
                 });
+            } else {
+                const resultado = puntos.find(
+                    dato =>
+                        dato.corredora === nombre &&
+                        dato.tipoResultado === "Carrera"
+                );
+
+                html += `
+                    <tr>
+                        <td>Carrera</td>
+                        <td>${resultado?.posicion || "—"}</td>
+                        <td>—</td>
+                        <td class="perfil-puntos">${resultado ? resultado.puntos : "—"}</td>
+                    </tr>
+                `;
             }
 
-            if (!hayResultados) {
-                html += `<p>Pendiente de publicar.</p>`;
-            }
-
-            html += `<h4>CLASIFICACIONES</h4>`;
-
-            const general = carrera.resultados?.general?.find(
-                dato => dato.corredora === nombre
-            );
-
-            html += general
-                ? `<p>General: ${general.posicion} posición · ${general.tiempo}</p>`
-                : `<p>Pendiente de publicar.</p>`;
-
-            html += `<h4>PUNTOS UCI</h4>`;
-
-            const puntos = carrera.resultados?.puntos?.find(
-                dato => dato.corredora === nombre
-            );
-
-            html += puntos
-                ? `<p>${puntos.puntos} puntos</p>`
-                : `<p>Pendiente de publicar.</p>`;
-
-            html += `</div>`;
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
         });
     }
 
