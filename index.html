@@ -2091,10 +2091,10 @@ let html = "";
                         .sort((a, b) => a.posicion - b.posicion)
                         .map(resultado => {
    const datoPuntos = (carrera.resultados.puntos || [])
-    .find(p =>
-        p.corredora === resultado.corredora &&
-        p.tipoResultado === "General"
-    );
+   .find(p =>
+    p.corredora === resultado.corredora &&
+    p.tipoResultado === "General"
+);
 
     return `
         <tr>
