@@ -1949,34 +1949,22 @@ function cerrarHistorial() {
     indiceCarreraSeleccionada = null;
 
 }
-    function abrirCarreraResultados(indice) {
+   function abrirCarreraResultados(indice) {
 
-indiceCarreraSeleccionada = indice;
+    indiceCarreraSeleccionada = indice;
 
-const carrera = carreras2027[indice];
+    const carrera = carreras2027[indice];
 
-if (!carrera) return;
+    if (!carrera) return;
 
-document.getElementById("listado-carreras-resultados").style.display = "none";
-document.getElementById("ficha-resultados").style.display = "block";
+    document.getElementById("listado-carreras-resultados").style.display = "none";
+    document.getElementById("ficha-resultados").style.display = "block";
 
-etapaSeleccionada = 1;
-pestanaSeleccionada = "ETAPA";
+    etapaSeleccionada = 1;
+    pestanaSeleccionada = "ETAPA";
 
-document.querySelectorAll(".tab-resultados").forEach(boton => {
-    boton.classList.remove("active");
-});
-        const esCarreraUnDia = Number(carrera.etapas) <= 1;
-
-document.querySelectorAll(".tab-resultados").forEach(boton => {
-    const texto = boton.textContent.trim();
-    boton.style.display = esCarreraUnDia && texto !== "ETAPA" ? "none" : "";
-});
-
-document.querySelector(".tab-resultados").classList.add("active");
-
-mostrarEtapas(carrera);
-mostrarContenido();
+    mostrarEtapas(carrera);
+    mostrarContenido();
 
 }
     function mostrarContenido() {
