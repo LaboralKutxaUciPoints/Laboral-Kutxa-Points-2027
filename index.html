@@ -294,73 +294,38 @@ footer span {
     color: #777;
     padding: 20px !important;
 }
-    /* DISEÑO DE RESULTADOS */
+   /* BOTONES DE ETAPAS Y GENERAL */
 
-#selector-carrera {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-#botones-etapas {
+#botones-etapas.botones-resultados {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
+    width: 100%;
+    margin: 20px 0;
 }
 
 #botones-etapas button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 5px;
     background: var(--green);
     color: var(--black);
     border: none;
-    padding: 11px 18px;
     border-radius: 6px;
     font-weight: bold;
     font-size: 13px;
     cursor: pointer;
     transition: 0.2s ease;
 }
-    #botones-etapas button:hover {
+
+#botones-etapas button:hover {
     background: var(--pink);
     color: white;
-    transform: translateY(-2px);
-    transition: 0.2s ease;
 }
 
 #botones-etapas button.active {
     background: var(--pink);
     color: white;
-}
-
-#pestanas-resultados {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 25px;
-}
-
-.tab-resultados {
-    background: var(--green);
-    color: var(--black);
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.tab-resultados.active {
-    background: var(--pink);
-    color: white;
-}
-
-.tab-resultados:hover {
-    background: var(--pink);
-    color: white;
-    transform: translateY(-2px);
 }
   
 #contenido-resultados {
