@@ -698,13 +698,18 @@ footer span {
         table-layout: fixed;
     }
 
-    #fichajes th,
-    #fichajes td {
-        padding: 8px 3px;
-        font-size: 10px;
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
+   #fichajes th,
+#fichajes td {
+    padding: 8px 3px;
+    font-size: 10px;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+#fichajes th:nth-child(2) {
+    white-space: nowrap;
+    font-size: 9px;
+}
 
     #fichajes .bandera-pais {
         width: 18px;
