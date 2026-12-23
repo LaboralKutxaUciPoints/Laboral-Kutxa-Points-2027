@@ -1944,12 +1944,11 @@ function abrirHistorial(nombre) {
                                 <td>${resultado?.posicion ?? ""}</td>
                                 <td>${general?.posicion ?? ""}</td>
                                 ${etapa === 1 ? `
-                                    <td rowspan="${totalFilas}">
-                                        <strong>${carrera.nombre}</strong>
-                                    </td>
-                                    <td rowspan="${totalFilas}">
-                                        ${carrera.categoria || ""}
-                                    </td>
+                                   <td>
+    <strong>Etapa ${etapa}</strong><br>
+    ${detalleEtapa.find(e => Number(e.numero) === etapa)?.nombre || ""}
+</td>
+                                    <td>${carrera.categoria || ""}</td>
                                 ` : ""}
                                 <td class="perfil-puntos">${punto ? punto.puntos : ""}</td>
                             </tr>
