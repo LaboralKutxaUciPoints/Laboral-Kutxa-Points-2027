@@ -2034,7 +2034,7 @@ const fechaFinal = formatearFecha(fechaOriginal);
 
                     html += `
                         <tr>
-                           <td>${datoEtapa?.fecha && !isNaN(new Date(datoEtapa.fecha).getTime()) ? new Date(datoEtapa.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }).toUpperCase() : datoEtapa?.fecha || "—"}</td>
+                          <td>${formatearFecha(datoEtapa?.fecha)}</td>
                             <td>
                                 <strong>Etapa ${etapa}</strong>
                                 ${datoEtapa?.nombre ? `<br>${datoEtapa.nombre}` : ""}
