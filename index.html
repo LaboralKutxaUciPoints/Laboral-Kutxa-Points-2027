@@ -1600,8 +1600,7 @@ seleccion: carrera.seleccion
             return;
         }
 
-        tabla.innerHTML = calendario2027[mes].map(carrera => `
-            <tr>
+        <tr class="${carrera.seleccion ? 'carrera-seleccion' : ''}">
                 <td>${carrera.fecha}</td>
                 <td>${carrera.nombre}</td>
                 <td>
