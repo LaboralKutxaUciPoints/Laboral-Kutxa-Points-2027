@@ -1119,25 +1119,6 @@ const selectorCarrera = document.getElementById("selector-carrera");
 const botonesEtapas = document.getElementById("botones-etapas");
 const contenidoResultados = document.getElementById("contenido-resultados");
 
-function cargarCarreras() {
-    selectorCarrera.innerHTML = "";
-
-    if (carreras2027.length === 0) {
-        const opcion = document.createElement("option");
-        opcion.value = "";
-        opcion.textContent = "Carreras pendientes de confirmar";
-        selectorCarrera.appendChild(opcion);
-        return;
-    }
-
-    carreras2027.forEach((carrera, indice) => {
-        const opcion = document.createElement("option");
-        opcion.value = indice;
-        opcion.textContent = carrera.nombre;
-        selectorCarrera.appendChild(opcion);
-    });
-}
-
 function mostrarEtapas(carrera) {
 
     botonesEtapas.innerHTML = "";
