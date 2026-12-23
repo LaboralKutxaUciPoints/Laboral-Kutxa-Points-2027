@@ -1978,7 +1978,7 @@ function abrirHistorial(nombre) {
 
                     html += `
                         <tr>
-                            <td>${formatearFecha(punto?.fecha)}</td>
+                            <td>${formatearFecha(punto?.fecha || carrera.fecha)}</td>
                             <td>${resultado?.posicion ?? punto?.posicion ?? ""}</td>
                             <td></td>
                             <td><strong>${carrera.nombre}</strong></td>
