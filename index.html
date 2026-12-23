@@ -2048,25 +2048,15 @@ let html = "";
                         ? [...carrera.resultados.etapa[etapaSeleccionada]]
                             .sort((a, b) => a.posicion - b.posicion)
                             .map(resultado => {
-   const puntosCorredora = (carrera.resultados.puntos || [])
-    .filter(p => p.corredora === resultado.corredora);
-
-const puntosEtapa = puntosCorredora
-    .filter(p =>
+ const datoPuntos = (carrera.resultados.puntos || [])
+    .find(p =>
+        p.corredora === resultado.corredora &&
         p.tipoResultado === (
             Number(carrera.etapas) > 1
                 ? `Etapa ${etapaSeleccionada}`
                 : "Carrera"
         )
-    )
-    .reduce((total, p) => total + p.puntos, 0);
-
-const puntosGeneralProvisional = puntosCorredora
-    .filter(p => p.tipoResultado === `General Etapa ${etapaSeleccionada}`)
-    .reduce((total, p) => total + p.puntos, 0);
-
-const totalPuntos = puntosEtapa + puntosGeneralProvisional;
-
+    );
     return `
         <tr>
             <td>${resultado.posicion}</td>
