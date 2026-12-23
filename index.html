@@ -1917,19 +1917,56 @@ function abrirHistorial(nombre) {
     );
 
     const formatearFecha = fecha => {
-        if (!fecha) return "Pendiente";
+    if (!fecha) return "Pendiente";
 
-        const partes = fecha.split(/[\/-]/);
+    const texto = String(fecha).trim();
+    let dia, mes, año;
+
+    if (/^\d{4}-\d{1,2}-\d{1,2}/.test(texto)) {
+        const partes = texto.split("T")[0].split("-");
+        año = Number(partes[0]);
+        mes = Number(partes[1]);
+        dia = Number(partes[2]);
+    } else {
+        const partes = texto.split(/[\/.-]/);
 
         if (partes.length === 3) {
             if (partes[0].length === 4) {
-                return `${partes[2]}.${partes[1]}.${partes[0]}`;
+                año = Number(partes[0]);
+                mes = Number(partes[1]);
+                dia = Number(partes[2]);
+            } else {
+                dia = Number(partes[0]);
+                mes = Number(partes[1]);
+                año = Number(partes[2]);
             }
-            return `${partes[0]}.${partes[1]}.${partes[2]}`;
         }
+    }
 
-        return fecha;
-    };
+    if (
+        !dia || !mes || !año ||
+        mes < 1 || mes > 12 ||
+        dia < 1 || dia > 31
+    ) {
+        return texto;
+    }
+
+    const fechaValida = new Date(Date.UTC(año, mes - 1, dia));
+
+    if (
+        fechaValida.getUTCFullYear() !== año ||
+        fechaValida.getUTCMonth() !== mes - 1 ||
+        fechaValida.getUTCDate() !== dia
+    ) {
+        return texto;
+    }
+
+    return fechaValida.toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+    }).toUpperCase();
+};
 
     let html = "";
 
