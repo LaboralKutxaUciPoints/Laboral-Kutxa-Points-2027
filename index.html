@@ -2048,8 +2048,15 @@ let html = "";
                         ? [...carrera.resultados.etapa[etapaSeleccionada]]
                             .sort((a, b) => a.posicion - b.posicion)
                             .map(resultado => {
-    const datoPuntos = (carrera.resultados.puntos || [])
-        .find(p => p.corredora === resultado.corredora);
+   const datoPuntos = (carrera.resultados.puntos || [])
+    .find(p =>
+        p.corredora === resultado.corredora &&
+        p.tipoResultado === (
+            Number(carrera.etapas) > 1
+                ? `Etapa ${etapaSeleccionada}`
+                : "Carrera"
+        )
+    );
 
     return `
         <tr>
@@ -2083,8 +2090,11 @@ let html = "";
                     ? [...resultadosGenerales]
                         .sort((a, b) => a.posicion - b.posicion)
                         .map(resultado => {
-    const datoPuntos = (carrera.resultados.puntos || [])
-        .find(p => p.corredora === resultado.corredora);
+   const datoPuntos = (carrera.resultados.puntos || [])
+    .find(p =>
+        p.corredora === resultado.corredora &&
+        p.tipoResultado === "General"
+    );
 
     return `
         <tr>
